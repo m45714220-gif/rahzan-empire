@@ -1,0 +1,2625 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RAHZAN EMPIRE</title>
+  <link id="faviconLink" rel="icon" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       پالت رنگی «نئون تاریک و باکلاس» (Obsidian + Electric Cyan & Violet)
+       ===================================================================== */
+    :root {
+      --font: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+
+      --bg-void: #05060b;
+      --bg-chat: #070911;
+      --dot-color: rgba(148, 163, 184, 0.055);
+
+      --surface: rgba(11, 14, 24, 0.88);
+      --surface-solid: #0b0e18;
+      --surface-elevated: rgba(17, 22, 36, 0.94);
+      --surface-hover: rgba(34, 211, 238, 0.08);
+
+      --input-bg: rgba(15, 20, 34, 0.92);
+      --border: rgba(255, 255, 255, 0.07);
+      --border-neon: rgba(34, 211, 238, 0.25);
+
+      --text: #eef2ff;
+      --text-secondary: #8b96b0;
+      --text-muted: #5d6780;
+
+      --neon-cyan: #22d3ee;
+      --neon-violet: #a855f7;
+      --neon-emerald: #10b981;
+      --neon-amber: #f59e0b;
+      --danger: #fb7185;
+
+      --grad-brand: linear-gradient(135deg, #22d3ee 0%, #8b5cf6 100%);
+      --grad-out: linear-gradient(135deg, #0f213d 0%, #1e163b 100%);
+
+      --bubble-out-border: rgba(34, 211, 238, 0.24);
+      --bubble-out-meta: #7dd3fc;
+      --bubble-in: #101420;
+      --bubble-in-border: rgba(255, 255, 255, 0.065);
+      --bubble-in-meta: #6e7891;
+
+      --reply-bg: rgba(34, 211, 238, 0.07);
+      --date-pill-bg: rgba(15, 20, 34, 0.82);
+
+      --shadow-shell: 0 24px 80px rgba(0, 0, 0, 0.72), 0 0 60px rgba(34, 211, 238, 0.05), 0 0 90px rgba(168, 85, 247, 0.06);
+      --glow-cyan: 0 0 18px rgba(34, 211, 238, 0.35);
+      --glow-avatar: 0 0 0 2px rgba(34, 211, 238, 0.5), 0 0 20px rgba(34, 211, 238, 0.22), 0 0 34px rgba(168, 85, 247, 0.18);
+    }
+
+    [data-theme="light"] {
+      --bg-void: #e8edf5;
+      --bg-chat: #edf2f8;
+      --dot-color: rgba(15, 23, 42, 0.06);
+
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --surface-elevated: rgba(248, 250, 252, 0.96);
+      --surface-hover: rgba(8, 145, 178, 0.08);
+
+      --input-bg: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-neon: rgba(8, 145, 178, 0.35);
+
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --neon-cyan: #0891b2;
+      --neon-violet: #7c3aed;
+      --danger: #e11d48;
+
+      --grad-brand: linear-gradient(135deg, #06b6d4 0%, #7c3aed 100%);
+      --grad-out: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 100%);
+
+      --bubble-out-border: rgba(8, 145, 178, 0.24);
+      --bubble-out-meta: #0369a1;
+      --bubble-in: #ffffff;
+      --bubble-in-border: rgba(15, 23, 42, 0.08);
+      --bubble-in-meta: #64748b;
+
+      --reply-bg: rgba(8, 145, 178, 0.08);
+      --date-pill-bg: rgba(15, 23, 42, 0.72);
+      --shadow-shell: 0 20px 60px rgba(15, 23, 42, 0.14);
+      --glow-cyan: 0 6px 18px rgba(8, 145, 178, 0.28);
+      --glow-avatar: 0 0 0 2px rgba(8, 145, 178, 0.45), 0 6px 20px rgba(124, 58, 237, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 85% 12%, rgba(34, 211, 238, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(168, 85, 247, 0.10) 0%, transparent 46%),
+        radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.03) 0%, transparent 65%);
+      color: var(--text);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    [data-theme="light"] body {
+      background-image:
+        radial-gradient(circle at 85% 12%, rgba(6, 182, 212, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(124, 58, 237, 0.10) 0%, transparent 48%);
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.25), rgba(168, 85, 247, 0.25));
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.45), rgba(168, 85, 247, 0.45));
+    }
+
+    .neon-top-line {
+      position: relative;
+      overflow: hidden;
+    }
+    .neon-top-line::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-violet), transparent);
+      opacity: 0.85;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       صفحه ورود (Login Gate)
+       ===================================================================== */
+    .login-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 406px;
+      background: var(--surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 26px 26px;
+      box-shadow: var(--shadow-shell);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      margin: auto;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .login-avatar-ring {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 2px;
+      padding: 3px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #eab308, #a855f7);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.25), 0 0 42px rgba(234, 179, 8, 0.14);
+      cursor: zoom-in;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .login-avatar-ring:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 34px rgba(34, 211, 238, 0.38), 0 0 54px rgba(168, 85, 247, 0.26);
+    }
+
+    .login-avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #070a12;
+      border: 2px solid var(--bg-void);
+    }
+
+    .login-badge {
+      align-self: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--neon-cyan);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      padding: 3px 12px;
+      border-radius: 99px;
+      margin-top: -4px;
+    }
+
+    .login-card h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.07em;
+      unicode-bidi: isolate;
+      background: linear-gradient(135deg, #fde047 10%, #e0f2fe 52%, #67e8f9 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    [data-theme="light"] .login-card h1 {
+      background: linear-gradient(135deg, #0f172a 15%, #0891b2 65%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .login-card p {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.65;
+      margin-top: -6px;
+    }
+
+    /* بخش حساب‌های ذخیره‌شده برای ورود مجدد سریع */
+    .saved-accounts-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: rgba(34, 211, 238, 0.045);
+      border: 1px solid rgba(34, 211, 238, 0.16);
+    }
+
+    .saved-accounts-wrap.has-items { display: flex; }
+
+    .saved-accounts-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--neon-cyan);
+      padding-inline: 2px;
+    }
+
+    .saved-accounts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .saved-account-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s, transform 0.12s;
+    }
+
+    .saved-account-chip:hover {
+      border-color: var(--border-neon);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .saved-chip-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #111625;
+      border: 1.5px solid var(--neon-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .saved-chip-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .saved-chip-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .saved-chip-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .saved-chip-sub {
+      font-size: 0.69rem;
+      color: var(--text-secondary);
+    }
+
+    .saved-chip-remove {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .saved-chip-remove:hover {
+      background: rgba(251, 113, 133, 0.15);
+      color: var(--danger);
+    }
+
+    /* انتخابگر عکس پروفایل شخصی در صفحه ورود */
+    .profile-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      border: 1px dashed rgba(34, 211, 238, 0.25);
+    }
+
+    .profile-preview-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #111625;
+      border: 1.5px solid var(--neon-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--neon-cyan);
+      cursor: pointer;
+    }
+
+    .profile-preview-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-picker-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .profile-picker-meta .title { font-size: 0.8rem; font-weight: 600; }
+    .profile-picker-meta .hint { font-size: 0.71rem; color: var(--text-secondary); }
+
+    .profile-picker-btns { display: flex; align-items: center; gap: 4px; }
+
+    .btn-mini {
+      border: 1px solid var(--border-neon);
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--neon-cyan);
+      font-family: var(--font);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.16s, border-color 0.16s;
+      white-space: nowrap;
+    }
+
+    .btn-mini:hover { background: rgba(34, 211, 238, 0.18); }
+
+    .btn-mini.danger {
+      border-color: rgba(251, 113, 133, 0.35);
+      background: rgba(251, 113, 133, 0.08);
+      color: var(--danger);
+    }
+
+    .btn-mini.danger:hover { background: rgba(251, 113, 133, 0.18); }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding-inline: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input::placeholder { color: var(--text-muted); }
+
+    .field input:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12), 0 0 18px rgba(34, 211, 238, 0.08);
+    }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding-inline: 2px;
+      line-height: 1.5;
+    }
+
+    .remember-row input {
+      accent-color: var(--neon-cyan);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--grad-brand);
+      color: #ffffff;
+      border: none;
+      border-radius: 13px;
+      padding: 13px;
+      font-family: var(--font);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.2), 0 4px 14px rgba(124, 58, 237, 0.25);
+      transition: transform 0.14s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 10px 28px rgba(34, 211, 238, 0.32), 0 4px 18px rgba(168, 85, 247, 0.35);
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* =====================================================================
+       پوسته اصلی پیام‌رسان
+       ===================================================================== */
+    .app-shell {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      max-width: 860px;
+      height: 100dvh;
+      background: var(--bg-chat);
+      box-shadow: var(--shadow-shell);
+      overflow: hidden;
+    }
+
+    @media (min-width: 880px) {
+      .app-shell {
+        height: 94dvh;
+        border-radius: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    .chat-header {
+      height: 68px;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 12;
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .group-avatar-btn {
+      width: 46px;
+      height: 46px;
+      padding: 2px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #22d3ee, #eab308, #a855f7);
+      box-shadow: var(--glow-avatar);
+      cursor: zoom-in;
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .group-avatar-btn:hover { transform: scale(1.06); }
+
+    .group-avatar-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #070a12;
+    }
+
+    .group-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 2px;
+    }
+
+    .group-meta h2 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.055em;
+      unicode-bidi: isolate;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .group-meta .sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon-emerald);
+      box-shadow: 0 0 8px var(--neon-emerald);
+      display: inline-block;
+      flex-shrink: 0;
+      animation: pulseDot 2.2s infinite;
+    }
+
+    .status-dot.offline {
+      background: var(--neon-amber);
+      box-shadow: 0 0 8px var(--neon-amber);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .my-profile-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--neon-cyan);
+      background: #111625;
+      color: var(--neon-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.16s, box-shadow 0.2s;
+      flex-shrink: 0;
+    }
+
+    .my-profile-btn:hover {
+      transform: scale(1.07);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .my-profile-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      border-color: rgba(34, 211, 238, 0.18);
+      color: var(--neon-cyan);
+    }
+
+    .icon-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+    .mode-banner {
+      display: none;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.08), rgba(168, 85, 247, 0.08));
+      color: #fbbf24;
+      font-size: 0.75rem;
+      padding: 7px 14px;
+      text-align: center;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.18);
+      z-index: 9;
+      line-height: 1.5;
+    }
+
+    [data-theme="light"] .mode-banner {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* بوم چت */
+    .messages-viewport {
+      flex: 1;
+      position: relative;
+      overflow-y: auto;
+      padding: 18px 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background-color: var(--bg-chat);
+      background-image:
+        radial-gradient(circle at 90% 10%, rgba(34, 211, 238, 0.045), transparent 36%),
+        radial-gradient(circle at 8% 85%, rgba(168, 85, 247, 0.055), transparent 40%),
+        radial-gradient(var(--dot-color) 1.1px, transparent 1.1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      scroll-behavior: smooth;
+    }
+
+    .date-pill {
+      align-self: center;
+      background: var(--date-pill-bg);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 13px;
+      border-radius: 99px;
+      margin: 8px 0 6px;
+      backdrop-filter: blur(8px);
+    }
+
+    [data-theme="light"] .date-pill { color: #f8fafc; }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 9px;
+      max-width: 86%;
+      animation: msgPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .msg-row.no-anim { animation: none; }
+
+    @keyframes msgPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .msg-row.outgoing { align-self: flex-start; flex-direction: row; }
+    .msg-row.incoming { align-self: flex-end; flex-direction: row-reverse; }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #111625;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+      user-select: none;
+      border: 1.5px solid currentColor;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease;
+    }
+
+    .avatar.has-photo { cursor: zoom-in; }
+    .avatar.has-photo:hover { transform: scale(1.08); }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bubble {
+      position: relative;
+      padding: 9px 13px 7px;
+      border-radius: 17px;
+      min-width: 108px;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .msg-row.outgoing .bubble {
+      background: var(--grad-out);
+      border: 1px solid var(--bubble-out-border);
+      border-bottom-right-radius: 5px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .msg-row.incoming .bubble {
+      background: var(--bubble-in);
+      border: 1px solid var(--bubble-in-border);
+      border-bottom-left-radius: 5px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+    }
+
+    .bubble-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 3px;
+    }
+
+    .sender-name { font-size: 0.79rem; font-weight: 700; }
+    .msg-row.outgoing .sender-name { display: none; }
+
+    .bubble-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    .msg-row:hover .bubble-actions { opacity: 1; }
+    @media (hover: none) {
+      .bubble-actions { opacity: 0.75; }
+    }
+
+    .action-chip {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .action-chip:hover {
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--neon-cyan);
+    }
+
+    .reply-quote {
+      background: var(--reply-bg);
+      border-right: 2.5px solid var(--neon-cyan);
+      border-radius: 7px;
+      padding: 5px 9px;
+      margin-bottom: 6px;
+      font-size: 0.77rem;
+    }
+
+    .reply-quote-author {
+      font-weight: 600;
+      color: var(--neon-cyan);
+      margin-bottom: 1px;
+    }
+
+    .reply-quote-text {
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 260px;
+    }
+
+    .msg-media-wrap {
+      margin: 2px 0 6px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.3);
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .msg-media {
+      display: block;
+      max-width: 100%;
+      max-height: 320px;
+      width: auto;
+      object-fit: contain;
+      cursor: zoom-in;
+      border-radius: 12px;
+    }
+
+    .gif-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(5, 6, 11, 0.72);
+      color: var(--neon-cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      backdrop-filter: blur(6px);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.6px;
+      pointer-events: none;
+    }
+
+    .msg-text {
+      font-size: 0.92rem;
+      line-height: 1.68;
+      white-space: pre-wrap;
+      unicode-bidi: plaintext;
+    }
+
+    .msg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      margin-top: 3px;
+      font-size: 0.68rem;
+    }
+
+    .msg-row.outgoing .msg-footer { color: var(--bubble-out-meta); }
+    .msg-row.incoming .msg-footer { color: var(--bubble-in-meta); }
+
+    .ticks { width: 15px; height: 15px; fill: currentColor; }
+
+    /* نوار ریپلای و پیش‌نمایش فایل */
+    .context-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 16px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      font-size: 0.81rem;
+    }
+
+    .context-bar-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      border-right: 3px solid var(--neon-violet);
+      padding-right: 10px;
+    }
+
+    .context-bar-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border-neon);
+      display: none;
+    }
+
+    .context-bar-title { font-weight: 600; color: var(--neon-cyan); font-size: 0.77rem; }
+    .context-bar-sub {
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 440px;
+    }
+
+    /* نوار تایپ پیام */
+    .composer-wrap {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px 12px;
+      display: flex;
+      align-items: flex-end;
+      gap: 9px;
+      position: relative;
+      z-index: 12;
+    }
+
+    .composer-input-box {
+      flex: 1;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .composer-input-box:focus-within {
+      border-color: var(--border-neon);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.08), 0 0 18px rgba(168, 85, 247, 0.08);
+    }
+
+    #msgInput {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.93rem;
+      line-height: 1.5;
+      max-height: 120px;
+      resize: none;
+      outline: none;
+      padding: 7px 4px;
+    }
+
+    #msgInput::placeholder { color: var(--text-muted); }
+
+    .send-fab {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--grad-brand);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 18px rgba(34, 211, 238, 0.28), 0 2px 12px rgba(124, 58, 237, 0.28);
+      transition: transform 0.14s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .send-fab:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.45), 0 0 32px rgba(168, 85, 247, 0.3);
+    }
+    .send-fab:active { transform: scale(0.92); }
+    .send-fab svg { width: 20px; height: 20px; fill: #fff; transform: scaleX(-1); }
+
+    /* پنل ایموجی */
+    .emoji-popover {
+      display: none;
+      position: absolute;
+      bottom: 72px;
+      right: 14px;
+      background: var(--surface-elevated);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-neon);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: var(--shadow-shell);
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      z-index: 30;
+    }
+
+    .emoji-popover.open { display: grid; }
+
+    .emoji-item {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.12s;
+    }
+
+    .emoji-item:hover { background: var(--surface-hover); transform: scale(1.16); }
+
+    /* مودال‌ها */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 9, 0.8);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-neon);
+      border-radius: 20px;
+      padding: 22px;
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-shell);
+    }
+
+    .modal-card h3 { font-size: 1rem; font-weight: 700; text-align: center; }
+
+    .profile-modal-avatar {
+      width: 112px;
+      height: 112px;
+      margin: 4px auto;
+      border-radius: 50%;
+      border: 2.5px solid var(--neon-cyan);
+      box-shadow: var(--glow-avatar);
+      background: #111625;
+      color: var(--neon-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .profile-modal-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-modal-name {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .profile-modal-sub {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: -10px;
+      line-height: 1.55;
+    }
+
+    .profile-modal-stats {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--neon-cyan);
+      background: rgba(34, 211, 238, 0.07);
+      border: 1px solid rgba(34, 211, 238, 0.18);
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+
+    .profile-modal-btns {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-family: var(--font);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 78vh;
+      border-radius: 16px;
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(34, 211, 238, 0.12);
+    }
+
+    .lightbox-caption {
+      color: #e2e8f0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+      unicode-bidi: plaintext;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 20, 34, 0.75);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .lightbox-close:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+
+    .scroll-bottom-btn {
+      display: none;
+      position: absolute;
+      bottom: 84px;
+      left: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-neon);
+      background: var(--surface-elevated);
+      color: var(--neon-cyan);
+      box-shadow: var(--glow-cyan);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      z-index: 15;
+    }
+
+    .scroll-bottom-btn.show { display: flex; }
+
+    .toast {
+      position: fixed;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(15, 20, 34, 0.94);
+      color: var(--neon-cyan);
+      border: 1px solid var(--border-neon);
+      padding: 7px 16px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: var(--glow-cyan);
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- اینپوت مخفی برای انتخاب عکس پروفایل -->
+  <input type="file" id="avatarFileInput" accept="image/*" hidden />
+
+  <!-- =============================
+       صفحه ورود به «RAHZAN EMPIRE»
+       ============================= -->
+  <div class="login-wrapper" id="loginView">
+    <div class="login-card neon-top-line">
+      <div class="login-avatar-ring" id="loginAvatarBtn" title="مشاهده لوگوی گروه">
+        <img id="loginAvatarImg" alt="RAHZAN EMPIRE" />
+      </div>
+      <span class="login-badge">اتاق خصوصی</span>
+      <h1 id="loginTitle" dir="ltr">RAHZAN EMPIRE</h1>
+      <p>نام نمایشی، عکس پروفایل (اختیاری) و رمز مشترک گروه رو وارد کن.</p>
+
+      <!-- ورود سریع با حساب‌های قبلاً ذخیره‌شده -->
+      <div class="saved-accounts-wrap" id="savedAccountsWrap">
+        <div class="saved-accounts-label">حساب‌های ذخیره‌شده روی این مرورگر (ورود سریع)</div>
+        <div class="saved-accounts-list" id="savedAccountsList"></div>
+      </div>
+
+      <div class="field">
+        <label for="usernameInput">نام شما</label>
+        <input type="text" id="usernameInput" placeholder="نام نمایشی خود را وارد کن" maxlength="20" autocomplete="nickname" />
+      </div>
+
+      <!-- انتخابگر عکس پروفایل شخصی -->
+      <div class="profile-picker-row">
+        <div class="profile-preview-circle" id="loginProfilePreview" title="انتخاب عکس پروفایل">؟</div>
+        <div class="profile-picker-meta">
+          <span class="title">عکس پروفایل شما</span>
+          <span class="hint">مربعی برش و فشرده می‌شه</span>
+        </div>
+        <div class="profile-picker-btns">
+          <button type="button" class="btn-mini" id="loginPickAvatarBtn">انتخاب</button>
+          <button type="button" class="btn-mini danger" id="loginClearAvatarBtn" style="display: none;">حذف</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="passcodeInput">رمز مخفی گروه</label>
+        <input type="password" id="passcodeInput" placeholder="رمز توافقی اعضا" autocomplete="current-password" />
+      </div>
+
+      <label class="remember-row">
+        <input type="checkbox" id="rememberCheck" checked />
+        <span>حساب و تاریخچه چت‌ها را روی این مرورگر به خاطر بسپار (ورود خودکار)</span>
+      </label>
+
+      <button class="btn-primary" id="joinBtn">ورود به گروه</button>
+    </div>
+  </div>
+
+  <!-- =============================
+       رابط کاربری اصلی چت
+       ============================= -->
+  <div class="app-shell neon-top-line" id="chatView">
+    <header class="chat-header">
+      <div class="header-left">
+        <button class="group-avatar-btn" id="headerAvatarBtn" title="بزرگ‌نمایی لوگوی گروه">
+          <img id="headerAvatarImg" alt="RAHZAN EMPIRE" />
+        </button>
+        <div class="group-meta">
+          <h2 id="groupTitle" dir="ltr">RAHZAN EMPIRE</h2>
+          <div class="sub">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">متصل</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="my-profile-btn" id="myProfileBtn" title="تنظیمات عکس پروفایل من">؟</button>
+        <button class="icon-btn" id="themeBtn" title="تغییر تم تاریک / روشن">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+        </button>
+        <button class="icon-btn" id="logoutBtn" title="خروج موقت / تغییر حساب (چت‌ها حفظ می‌شن)">
+          <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mode-banner" id="modeBanner"></div>
+
+    <main class="messages-viewport" id="messagesEl"></main>
+
+    <button class="scroll-bottom-btn" id="scrollBottomBtn" title="رفتن به آخرین پیام">↓</button>
+
+    <!-- نوار ریپلای -->
+    <div class="context-bar" id="replyBar">
+      <div class="context-bar-content">
+        <div>
+          <div class="context-bar-title" id="replyBarTitle">پاسخ به ...</div>
+          <div class="context-bar-sub" id="replyBarText"></div>
+        </div>
+      </div>
+      <button class="icon-btn" id="cancelReplyBtn" title="لغو پاسخ">✕</button>
+    </div>
+
+    <!-- نوار پیش‌نمایش عکس/گیف قبل از ارسال -->
+    <div class="context-bar" id="mediaPreviewBar">
+      <div class="context-bar-content">
+        <img class="context-bar-thumb" id="mediaPreviewThumb" alt="پیش‌نمایش" />
+        <div>
+          <div class="context-bar-title" id="mediaPreviewTitle">تصویر آماده ارسال</div>
+          <div class="context-bar-sub">می‌تونی کپشن هم بنویسی و دکمه ارسال رو بزنی</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="cancelMediaBtn" title="حذف فایل">✕</button>
+    </div>
+
+    <!-- پنل ایموجی سریع -->
+    <div class="emoji-popover" id="emojiPopover"></div>
+
+    <!-- نوار ارسال پیام -->
+    <footer class="composer-wrap">
+      <input type="file" id="fileInput" accept="image/*" hidden />
+
+      <div class="composer-input-box">
+        <button class="icon-btn" id="emojiBtn" title="ایموجی">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+        </button>
+
+        <textarea id="msgInput" rows="1" placeholder="پیام بنویس..."></textarea>
+
+        <button class="icon-btn" id="gifUrlBtn" title="ارسال گیف با لینک مستقیم" style="font-size: 0.7rem; font-weight: 700;">GIF</button>
+
+        <button class="icon-btn" id="attachBtn" title="ارسال عکس یا فایل گیف">
+          <svg viewBox="0 0 24 24"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 0 0 5 0V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></svg>
+        </button>
+      </div>
+
+      <button class="send-fab" id="sendBtn" title="ارسال پیام">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- مودال پروفایل من -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-card neon-top-line">
+      <h3>پروفایل من</h3>
+      <div class="profile-modal-avatar" id="profileModalAvatar" title="تغییر عکس پروفایل">؟</div>
+      <div class="profile-modal-name" id="profileModalName">کاربر</div>
+      <div class="profile-modal-sub">عکس و نام شما روی این مرورگر ذخیره می‌شه و با خروج، چت‌ها پاک نمی‌شن.</div>
+      <div class="profile-modal-stats" id="profileModalStats">پیام‌های ذخیره‌شده: ۰</div>
+      <div class="profile-modal-btns">
+        <button type="button" class="btn-primary" id="modalChangeAvatarBtn" style="padding: 9px 18px; font-size: 0.85rem;">تغییر عکس</button>
+        <button type="button" class="btn-mini danger" id="modalRemoveAvatarBtn" style="padding: 9px 14px; font-size: 0.83rem; display: none;">حذف عکس</button>
+      </div>
+      <div class="modal-actions" style="justify-content: center; margin-top: 2px;">
+        <button type="button" class="btn-ghost" id="closeProfileModal">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال لینک گیف -->
+  <div class="modal-backdrop" id="gifModal">
+    <div class="modal-card neon-top-line">
+      <h3>ارسال گیف با لینک مستقیم</h3>
+      <div class="field">
+        <input type="text" id="gifUrlInput" placeholder="https://media.giphy.com/media/.../giphy.gif" dir="ltr" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="closeGifModal">لغو</button>
+        <button class="btn-primary" id="confirmGifUrlBtn" style="padding: 9px 18px;">ارسال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- لایت‌باکس نمایش تمام‌صفحه تصویر -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <button class="lightbox-close" id="closeLightbox">✕</button>
+    <img class="lightbox-img" id="lightboxImg" alt="بزرگ‌نمایی تصویر" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script type="module">
+    // =====================================================================
+    // ۱. تنظیمات گروه و اتصال زنده Firebase
+    // =====================================================================
+    const GROUP_NAME = "RAHZAN EMPIRE";
+    const GROUP_AVATAR_DATA_URI = "data:image/webp;base64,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";
+
+    // (اختیاری) اگر می‌خوای فقط اسامی خاصی اجازه ورود داشته باشن، اینجا بنویس
+    const ALLOWED_USERS = []; // در صورت نیاز، اسامی مجاز را اینجا اضافه کنید
+
+    // تنظیمات پروژه Firebase Realtime Database (rahzan-empire)
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDw7EIvbZMMJjcNNk39QyusiBdp382Uoxg",
+      authDomain: "rahzan-empire.firebaseapp.com",
+      databaseURL: "https://rahzan-empire-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "rahzan-empire",
+      storageBucket: "rahzan-empire.firebasestorage.app",
+      messagingSenderId: "60698470044",
+      appId: "1:60698470044:web:06e263d5d6188de9fa2f59",
+      measurementId: "G-C67KN96W0H"
+    };
+
+    // کلیدهای ذخیره‌سازی نشست در localStorage
+    const LS_KEYS = {
+      THEME: "rahzan_empire_theme",
+      SESSION: "rahzan_empire_session",
+      ACCOUNTS: "rahzan_empire_saved_accounts",
+      AVATAR_PREFIX: "rahzan_empire_avatar_",
+      FALLBACK_MSGS_PREFIX: "rahzan_empire_msgs_",
+      FALLBACK_PROFS_PREFIX: "rahzan_empire_profs_"
+    };
+
+    // وضعیت برنامه
+    let currentUser = "";
+    let currentUserKey = "";
+    let currentUserAvatar = "";
+    let currentRoomHash = "";
+    let currentPasscode = "";
+    let pendingReply = null;
+    let pendingMedia = null; // { dataUrl, isGif }
+    let lastRenderedDateKey = "";
+    let cachedMessagesCount = 0;
+    const seenIds = new Set();
+
+    // نقشه پروفایل‌های زنده اعضا: { [userKey]: avatarDataUrl }
+    const userProfiles = Object.create(null);
+
+    // توابع Firebase (در حالت آنلاین بارگذاری می‌شوند)
+    let fbDb = null;
+    let fbRoomMessagesRef = null;
+    let fbPush = null;
+    let fbSet = null;
+    let fbRef = null;
+    let isEntering = false;
+    let draftAvatarPicked = false;
+
+    // ارجاع به المان‌های DOM
+    const $ = (id) => document.getElementById(id);
+    const loginView = $("loginView");
+    const chatView = $("chatView");
+    const usernameInput = $("usernameInput");
+    const passcodeInput = $("passcodeInput");
+    const rememberCheck = $("rememberCheck");
+    const savedAccountsWrap = $("savedAccountsWrap");
+    const savedAccountsList = $("savedAccountsList");
+    const loginProfilePreview = $("loginProfilePreview");
+    const loginClearAvatarBtn = $("loginClearAvatarBtn");
+    const myProfileBtn = $("myProfileBtn");
+    const profileModal = $("profileModal");
+    const profileModalAvatar = $("profileModalAvatar");
+    const profileModalName = $("profileModalName");
+    const profileModalStats = $("profileModalStats");
+    const modalRemoveAvatarBtn = $("modalRemoveAvatarBtn");
+    const avatarFileInput = $("avatarFileInput");
+    const messagesEl = $("messagesEl");
+    const msgInput = $("msgInput");
+    const fileInput = $("fileInput");
+    const replyBar = $("replyBar");
+    const mediaPreviewBar = $("mediaPreviewBar");
+    const mediaPreviewThumb = $("mediaPreviewThumb");
+    const emojiPopover = $("emojiPopover");
+    const gifModal = $("gifModal");
+    const gifUrlInput = $("gifUrlInput");
+    const lightboxModal = $("lightboxModal");
+    const lightboxImg = $("lightboxImg");
+    const lightboxCaption = $("lightboxCaption");
+    const scrollBottomBtn = $("scrollBottomBtn");
+    const toastEl = $("toastEl");
+
+    // اعمال نام و لوگوی جدید گروه
+    document.title = GROUP_NAME;
+    $("loginTitle").textContent = GROUP_NAME;
+    $("groupTitle").textContent = GROUP_NAME;
+    $("loginAvatarImg").src = GROUP_AVATAR_DATA_URI;
+    $("headerAvatarImg").src = GROUP_AVATAR_DATA_URI;
+    $("faviconLink").href = GROUP_AVATAR_DATA_URI;
+
+    // =====================================================================
+    // ۲. لایه ذخیره‌سازی پایدار (IndexedDB + fallback ایمن روی localStorage)
+    //    برای حفظ همه پیام‌ها و عکس‌ها حتی پس از بستن مرورگر یا خروج و ورود مجدد
+    // =====================================================================
+    const DB_NAME = "RahzanEmpireDB";
+    const DB_VERSION = 1;
+    let idbPromise = null;
+
+    function openChatDB() {
+      if (idbPromise) return idbPromise;
+      idbPromise = new Promise((resolve) => {
+        if (typeof indexedDB === "undefined") {
+          resolve(null);
+          return;
+        }
+        try {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains("messages")) {
+              const ms = db.createObjectStore("messages", { keyPath: "storageKey" });
+              ms.createIndex("by_room", "roomHash", { unique: false });
+            }
+            if (!db.objectStoreNames.contains("profiles")) {
+              const ps = db.createObjectStore("profiles", { keyPath: "storageKey" });
+              ps.createIndex("by_room", "roomHash", { unique: false });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+      return idbPromise;
+    }
+
+    function readLSJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function writeLSJson(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function dbPutMessage(roomHash, msg) {
+      if (!roomHash || !msg || !msg.id) return;
+      const record = {
+        storageKey: `${roomHash}::${msg.id}`,
+        roomHash,
+        id: msg.id,
+        sender: msg.sender || "ناشناس",
+        senderKey: msg.senderKey || userKeySync(msg.sender || "ناشناس"),
+        time: Number(msg.time) || Date.now()
+      };
+      if (msg.text) record.text = msg.text;
+      if (msg.replyTo && msg.replyTo.sender) record.replyTo = msg.replyTo;
+      if (msg.media && isSafeImageSrc(msg.media)) {
+        record.media = msg.media;
+        record.isGif = Boolean(msg.isGif);
+      }
+
+      const db = await openChatDB();
+      if (db) {
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction("messages", "readwrite");
+            tx.objectStore("messages").put(record);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
+        });
+        return;
+      }
+
+      // Fallback ساده اگر IndexedDB در دسترس نبود
+      const lsKey = LS_KEYS.FALLBACK_MSGS_PREFIX + roomHash;
+      const list = readLSJson(lsKey, []);
+      const idx = list.findIndex((m) => m.id === record.id);
+      if (idx >= 0) list[idx] = record;
+      else list.push(record);
+      if (!writeLSJson(lsKey, list)) {
+        // در صورت پر شدن سقف localStorage، قدیمی‌ترین پیام‌های دارای عکس سنگین را خلاصه کن
+        const trimmed = list.slice(-120).map((m, i, arr) =>
+          i < arr.length - 30 && m.media && m.media.startsWith("data:") ? { ...m, media: "" } : m
+        );
+        writeLSJson(lsKey, trimmed);
+      }
+    }
+
+    async function dbLoadMessages(roomHash) {
+      if (!roomHash) return [];
+      const db = await openChatDB();
+      if (db) {
+        return await new Promise((resolve) => {
+          try {
+            const tx = db.transaction("messages", "readonly");
+            const idx = tx.objectStore("messages").index("by_room");
+            const req = idx.getAll(roomHash);
+            req.onsuccess = () => {
+              const items = Array.isArray(req.result) ? req.result : [];
+              items.sort((a, b) => (a.time || 0) - (b.time || 0));
+              resolve(items);
+            };
+            req.onerror = () => resolve([]);
+          } catch (_) {
+            resolve([]);
+          }
+        });
+      }
+      const list = readLSJson(LS_KEYS.FALLBACK_MSGS_PREFIX + roomHash, []);
+      return list.sort((a, b) => (a.time || 0) - (b.time || 0));
+    }
+
+    async function dbPutProfile(roomHash, uKey, name, avatar) {
+      if (!roomHash || !uKey) return;
+      const record = {
+        storageKey: `${roomHash}::${uKey}`,
+        roomHash,
+        userKey: uKey,
+        name: name || "",
+        avatar: typeof avatar === "string" ? avatar : "",
+        updatedAt: Date.now()
+      };
+      const db = await openChatDB();
+      if (db) {
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction("profiles", "readwrite");
+            tx.objectStore("profiles").put(record);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
+        });
+        return;
+      }
+      const lsKey = LS_KEYS.FALLBACK_PROFS_PREFIX + roomHash;
+      const map = readLSJson(lsKey, {});
+      map[uKey] = record;
+      writeLSJson(lsKey, map);
+    }
+
+    async function dbLoadProfiles(roomHash) {
+      if (!roomHash) return [];
+      const db = await openChatDB();
+      if (db) {
+        return await new Promise((resolve) => {
+          try {
+            const tx = db.transaction("profiles", "readonly");
+            const idx = tx.objectStore("profiles").index("by_room");
+            const req = idx.getAll(roomHash);
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => resolve([]);
+          } catch (_) {
+            resolve([]);
+          }
+        });
+      }
+      return Object.values(readLSJson(LS_KEYS.FALLBACK_PROFS_PREFIX + roomHash, {}));
+    }
+
+    // =====================================================================
+    // ۳. مدیریت حساب‌های ذخیره‌شده و ورود خودکار (Remember Me)
+    // =====================================================================
+    function getSavedAccounts() {
+      const list = readLSJson(LS_KEYS.ACCOUNTS, []);
+      return Array.isArray(list) ? list : [];
+    }
+
+    function upsertSavedAccount(account) {
+      const list = getSavedAccounts().filter(
+        (a) => !(a.userKey === account.userKey && a.roomHash === account.roomHash)
+      );
+      list.unshift({
+        name: account.name,
+        userKey: account.userKey,
+        pass: account.pass,
+        roomHash: account.roomHash,
+        avatar: account.avatar || "",
+        lastUsed: Date.now()
+      });
+      writeLSJson(LS_KEYS.ACCOUNTS, list.slice(0, 6));
+    }
+
+    function updateSavedAccountAvatar(uKey, roomHash, avatar) {
+      const list = getSavedAccounts();
+      let changed = false;
+      list.forEach((a) => {
+        if (a.userKey === uKey && (!roomHash || a.roomHash === roomHash)) {
+          a.avatar = avatar || "";
+          changed = true;
+        }
+      });
+      if (changed) writeLSJson(LS_KEYS.ACCOUNTS, list);
+    }
+
+    function removeSavedAccount(uKey, roomHash) {
+      const list = getSavedAccounts().filter(
+        (a) => !(a.userKey === uKey && a.roomHash === roomHash)
+      );
+      writeLSJson(LS_KEYS.ACCOUNTS, list);
+      renderSavedAccounts();
+    }
+
+    function getLocalAvatarForUser(uKey) {
+      if (!uKey) return "";
+      try {
+        return localStorage.getItem(LS_KEYS.AVATAR_PREFIX + uKey) || "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function setLocalAvatarForUser(uKey, avatarDataUrl) {
+      if (!uKey) return;
+      try {
+        if (avatarDataUrl) localStorage.setItem(LS_KEYS.AVATAR_PREFIX + uKey, avatarDataUrl);
+        else localStorage.removeItem(LS_KEYS.AVATAR_PREFIX + uKey);
+      } catch (_) {}
+    }
+
+    function renderSavedAccounts() {
+      const accounts = getSavedAccounts();
+      savedAccountsList.replaceChildren();
+      if (accounts.length === 0) {
+        savedAccountsWrap.classList.remove("has-items");
+        return;
+      }
+      savedAccountsWrap.classList.add("has-items");
+
+      accounts.forEach((acc) => {
+        const chip = document.createElement("div");
+        chip.className = "saved-account-chip";
+
+        const av = document.createElement("div");
+        av.className = "saved-chip-avatar";
+        fillAvatarEl(av, acc.name, acc.avatar || getLocalAvatarForUser(acc.userKey));
+
+        const info = document.createElement("div");
+        info.className = "saved-chip-info";
+
+        const nm = document.createElement("div");
+        nm.className = "saved-chip-name";
+        nm.textContent = acc.name;
+
+        const sub = document.createElement("div");
+        sub.className = "saved-chip-sub";
+        sub.textContent = "کلیک برای ورود سریع و بازیابی چت‌ها";
+
+        info.append(nm, sub);
+
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "saved-chip-remove";
+        rm.title = "حذف میانبر این حساب از مرورگر";
+        rm.textContent = "×";
+        rm.onclick = (e) => {
+          e.stopPropagation();
+          removeSavedAccount(acc.userKey, acc.roomHash);
+          showToast("میانبر حساب حذف شد");
+        };
+
+        chip.onclick = () => {
+          draftAvatarPicked = false;
+          usernameInput.value = acc.name;
+          passcodeInput.value = acc.pass;
+          currentUserAvatar = acc.avatar || getLocalAvatarForUser(acc.userKey) || "";
+          rememberCheck.checked = true;
+          enterRoom(acc.name, acc.pass, true);
+        };
+
+        chip.append(av, info, rm);
+        savedAccountsList.appendChild(chip);
+      });
+    }
+
+    // =====================================================================
+    // ۴. ابزارهای کمکی رابط کاربری
+    // =====================================================================
+    function isSafeImageSrc(src) {
+      return typeof src === "string" && (
+        src.startsWith("data:image/") ||
+        src.startsWith("https://") ||
+        src.startsWith("http://")
+      );
+    }
+
+    function openLightbox(src, caption = "") {
+      if (!isSafeImageSrc(src)) return;
+      lightboxImg.src = src;
+      if (caption) {
+        lightboxCaption.textContent = caption;
+        lightboxCaption.style.display = "block";
+      } else {
+        lightboxCaption.style.display = "none";
+      }
+      lightboxModal.classList.add("open");
+    }
+
+    $("loginAvatarBtn").addEventListener("click", () => openLightbox(GROUP_AVATAR_DATA_URI, GROUP_NAME));
+    $("headerAvatarBtn").addEventListener("click", () => openLightbox(GROUP_AVATAR_DATA_URI, GROUP_NAME));
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    const QUICK_EMOJIS = [
+      "🔥","😎","😂","💀","👀","🤝","🚀",
+      "⚡","💻","🎮","☕","🎉","👏","👍",
+      "❤️","✨","🤔","😅","🥲","🙏","💎"
+    ];
+    QUICK_EMOJIS.forEach((emo) => {
+      const btn = document.createElement("button");
+      btn.className = "emoji-item";
+      btn.type = "button";
+      btn.textContent = emo;
+      btn.onclick = () => {
+        msgInput.value += emo;
+        msgInput.focus();
+      };
+      emojiPopover.appendChild(btn);
+    });
+
+    const NEON_USERS = ["#22d3ee", "#c084fc", "#34d399", "#fb7185", "#fbbf24", "#60a5fa", "#f472b6"];
+    function getUserColor(name = "") {
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      return NEON_USERS[Math.abs(hash) % NEON_USERS.length];
+    }
+
+    async function sha256Hex(text, len = 32) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("")
+        .slice(0, len);
+    }
+
+    function normalizeName(name = "") {
+      return name.replace(/\s+/g, " ").trim();
+    }
+
+    function userKeySync(name = "") {
+      const norm = normalizeName(name).toLowerCase();
+      let h1 = 0xdeadbeef ^ norm.length;
+      let h2 = 0x41c6ce57 ^ norm.length;
+      for (let i = 0; i < norm.length; i++) {
+        const ch = norm.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return "u_" + (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+    }
+
+    function fillAvatarEl(el, name, avatarUrl) {
+      const color = getUserColor(name || "");
+      el.style.color = color;
+      el.style.borderColor = color;
+      el.replaceChildren();
+      if (isSafeImageSrc(avatarUrl)) {
+        const img = document.createElement("img");
+        img.src = avatarUrl;
+        img.alt = name || "کاربر";
+        el.appendChild(img);
+        el.classList.add("has-photo");
+      } else {
+        el.classList.remove("has-photo");
+        el.textContent = (name || "؟").trim().charAt(0) || "؟";
+      }
+    }
+
+    function syncMyAvatarUI() {
+      const previewName = currentUser || normalizeName(usernameInput.value) || "؟";
+      fillAvatarEl(loginProfilePreview, previewName, currentUserAvatar);
+      loginClearAvatarBtn.style.display = currentUserAvatar ? "inline-flex" : "none";
+
+      if (currentUser) {
+        fillAvatarEl(myProfileBtn, currentUser, currentUserAvatar);
+        fillAvatarEl(profileModalAvatar, currentUser, currentUserAvatar);
+        profileModalName.textContent = currentUser;
+        modalRemoveAvatarBtn.style.display = currentUserAvatar ? "inline-flex" : "none";
+        profileModalStats.textContent = `پیام‌های ذخیره‌شده در این گروه: ${cachedMessagesCount.toLocaleString("fa-IR")}`;
+      }
+    }
+
+    function refreshAvatarsInDOM(targetKey = null) {
+      const selector = targetKey ? `.avatar[data-user-key="${targetKey}"]` : ".avatar[data-user-key]";
+      messagesEl.querySelectorAll(selector).forEach((el) => {
+        const uKey = el.dataset.userKey;
+        const uName = el.dataset.userName || "";
+        const avatarUrl = userProfiles[uKey] || "";
+        fillAvatarEl(el, uName, avatarUrl);
+      });
+    }
+
+    function cropSquareAvatar(file, size = 160, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const side = Math.min(img.width, img.height);
+            const sx = (img.width - side) / 2;
+            const sy = (img.height - side) / 2;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            canvas.getContext("2d").drawImage(img, sx, sy, side, side, 0, 0, size, size);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveMyProfileAvatar(avatarDataUrl, broadcastClear = false) {
+      currentUserAvatar = avatarDataUrl || "";
+      const draftKey = currentUserKey || (normalizeName(usernameInput.value) ? userKeySync(usernameInput.value) : "");
+
+      if (draftKey) {
+        setLocalAvatarForUser(draftKey, currentUserAvatar);
+        userProfiles[draftKey] = currentUserAvatar;
+        updateSavedAccountAvatar(draftKey, currentRoomHash || "", currentUserAvatar);
+        if (currentRoomHash && currentUser) {
+          await dbPutProfile(currentRoomHash, draftKey, currentUser, currentUserAvatar);
+        }
+        refreshAvatarsInDOM(draftKey);
+      }
+      syncMyAvatarUI();
+
+      // همگام‌سازی زنده در Firebase (نود مجزا: rooms/{hash}/profiles/{userKey})
+      if (fbDb && fbSet && fbRef && currentRoomHash && currentUserKey) {
+        if (currentUserAvatar || broadcastClear) {
+          try {
+            await fbSet(fbRef(fbDb, `rooms/${currentRoomHash}/profiles/${currentUserKey}`), {
+              name: currentUser,
+              avatar: currentUserAvatar,
+              updatedAt: Date.now()
+            });
+          } catch (err) {
+            console.error(err);
+            showToast("عکس محلی ذخیره شد؛ آپدیت سرور ناموفق بود");
+          }
+        }
+      }
+    }
+
+    // تغییر تم تاریک/روشن
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(LS_KEYS.THEME, theme);
+    }
+    applyTheme(localStorage.getItem(LS_KEYS.THEME) || "dark");
+
+    $("themeBtn").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // =====================================================================
+    // ۵. اتصال به Firebase Realtime Database و همگام‌سازی با آرشیو محلی
+    // =====================================================================
+    async function connectFirebase(roomHash) {
+      const [
+        { initializeApp },
+        { getDatabase, ref, push, set, onChildAdded, onValue, query, limitToLast }
+      ] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")
+      ]);
+
+      const app = initializeApp(FIREBASE_CONFIG);
+      fbDb = getDatabase(app);
+      fbRef = ref;
+      fbPush = push;
+      fbSet = set;
+
+      // نمایش وضعیت زنده اتصال
+      onValue(ref(fbDb, ".info/connected"), (snap) => {
+        const connected = Boolean(snap.val());
+        if (connected) {
+          $("statusDot").classList.remove("offline");
+          $("statusText").textContent = `${currentUser} • زنده (Firebase)`;
+        } else {
+          $("statusDot").classList.add("offline");
+          $("statusText").textContent = `${currentUser} • آفلاین (نمایش آرشیو ذخیره‌شده)`;
+        }
+      });
+
+      // ۱. گوش دادن به پروفایل همه اعضای اتاق و ذخیره محلی آن‌ها
+      const profilesRef = ref(fbDb, `rooms/${roomHash}/profiles`);
+      onValue(profilesRef, async (snapshot) => {
+        const allProfiles = snapshot.val() || {};
+        for (const [key, info] of Object.entries(allProfiles)) {
+          if (info && typeof info.avatar === "string") {
+            userProfiles[key] = info.avatar;
+            dbPutProfile(roomHash, key, info.name || "", info.avatar);
+            if (key === currentUserKey && !currentUserAvatar && isSafeImageSrc(info.avatar)) {
+              currentUserAvatar = info.avatar;
+              setLocalAvatarForUser(currentUserKey, currentUserAvatar);
+              updateSavedAccountAvatar(currentUserKey, roomHash, currentUserAvatar);
+              syncMyAvatarUI();
+            }
+          }
+        }
+        refreshAvatarsInDOM();
+      });
+
+      // ۲. گوش دادن به ۵۰۰ پیام آخر اتاق و ادغام بی‌وقفه با آرشیو IndexedDB
+      fbRoomMessagesRef = ref(fbDb, `rooms/${roomHash}/messages`);
+      const recentQuery = query(fbRoomMessagesRef, limitToLast(500));
+      onChildAdded(recentQuery, (snapshot) => {
+        const val = snapshot.val();
+        if (val) {
+          const msgObj = { id: snapshot.key, ...val };
+          const isNew = renderMessage(msgObj);
+          if (isNew) {
+            dbPutMessage(roomHash, msgObj);
+            syncMyAvatarUI();
+          }
+        }
+      });
+
+      // ۳. انتشار پروفایل محلی کاربر به صورت غیرمسدودکننده تا دریافت پیام‌ها معطل نماند
+      if (currentUserAvatar) {
+        set(ref(fbDb, `rooms/${roomHash}/profiles/${currentUserKey}`), {
+          name: currentUser,
+          avatar: currentUserAvatar,
+          updatedAt: Date.now()
+        }).catch((err) => console.error(err));
+      }
+    }
+
+    // =====================================================================
+    // ۶. ورود به اتاق و بازیابی خودکار همه چت‌ها و پروفایل‌ها
+    // =====================================================================
+    async function enterRoom(rawName, rawPass, forceRemember = null) {
+      if (isEntering) return;
+      const name = normalizeName(rawName);
+      const pass = (rawPass || "").trim();
+
+      if (!name || !pass) {
+        showToast("نام و رمز گروه را وارد کن");
+        return;
+      }
+      if (ALLOWED_USERS.length > 0 && !ALLOWED_USERS.includes(name)) {
+        alert(`نام شما در لیست اعضای مجاز ${GROUP_NAME} نیست.`);
+        return;
+      }
+
+      isEntering = true;
+      try {
+        currentUser = name;
+        currentPasscode = pass;
+        currentUserKey = userKeySync(name);
+        currentRoomHash = await sha256Hex(pass, 32);
+
+        // بازیابی پروفایل‌های ذخیره‌شده همین اتاق از IndexedDB
+        const savedProfiles = await dbLoadProfiles(currentRoomHash);
+        savedProfiles.forEach((p) => {
+          if (p && p.userKey && typeof p.avatar === "string") {
+            userProfiles[p.userKey] = p.avatar;
+          }
+        });
+
+        // بازیابی عکس پروفایل خود کاربر (اولویت: انتخاب فعلی کاربر > ذخیره محلی این کاربر > آرشیو اتاق)
+        const localUserAv = getLocalAvatarForUser(currentUserKey);
+        if (currentUserAvatar) {
+          setLocalAvatarForUser(currentUserKey, currentUserAvatar);
+        } else if (localUserAv) {
+          currentUserAvatar = localUserAv;
+        } else if (userProfiles[currentUserKey]) {
+          currentUserAvatar = userProfiles[currentUserKey];
+          setLocalAvatarForUser(currentUserKey, currentUserAvatar);
+        }
+        draftAvatarPicked = false;
+        userProfiles[currentUserKey] = currentUserAvatar;
+        await dbPutProfile(currentRoomHash, currentUserKey, currentUser, currentUserAvatar);
+
+        // ذخیره نشست و میانبر حساب در localStorage
+        const shouldRemember = forceRemember !== null ? forceRemember : rememberCheck.checked;
+        if (shouldRemember) {
+          writeLSJson(LS_KEYS.SESSION, {
+            name: currentUser,
+            pass: currentPasscode,
+            userKey: currentUserKey,
+            roomHash: currentRoomHash,
+            autoLogin: true,
+            lastLoginAt: Date.now()
+          });
+          upsertSavedAccount({
+            name: currentUser,
+            userKey: currentUserKey,
+            pass: currentPasscode,
+            roomHash: currentRoomHash,
+            avatar: currentUserAvatar
+          });
+        } else {
+          localStorage.removeItem(LS_KEYS.SESSION);
+        }
+
+        // نمایش صفحه چت
+        loginView.style.display = "none";
+        chatView.style.display = "flex";
+        syncMyAvatarUI();
+
+        // بازیابی فوری تمام پیام‌های ذخیره‌شده این اتاق (بدون اسکرول انیمیشنی کند)
+        const cachedMsgs = await dbLoadMessages(currentRoomHash);
+        messagesEl.style.scrollBehavior = "auto";
+
+        if (cachedMsgs.length > 0) {
+          const frag = document.createDocumentFragment();
+          cachedMsgs.forEach((m) => renderMessage(m, { target: frag, skipScroll: true, noAnim: true }));
+          messagesEl.appendChild(frag);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        try {
+          $("statusText").textContent = `${currentUser} • در حال اتصال...`;
+          await connectFirebase(currentRoomHash);
+        } catch (err) {
+          $("modeBanner").textContent = "اتصال به سرور برقرار نشد؛ فعلاً پیام‌های ذخیره‌شده محلی نمایش داده می‌شن. اینترنت یا ابزار تغییر IP را بررسی کن.";
+          $("modeBanner").style.display = "block";
+          $("statusDot").classList.add("offline");
+          $("statusText").textContent = `${currentUser} • آفلاین`;
+          console.error(err);
+        }
+
+        // بازگردانی اسکرول نرم و فوکوس روی کادر تایپ
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        requestAnimationFrame(() => { messagesEl.style.scrollBehavior = "smooth"; });
+        syncMyAvatarUI();
+        msgInput.focus();
+      } finally {
+        isEntering = false;
+      }
+    }
+
+    // جداکننده تاریخ
+    function maybeInsertDateDivider(timestamp, target = messagesEl) {
+      const d = new Date(timestamp || Date.now());
+      const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+      if (key === lastRenderedDateKey) return;
+      lastRenderedDateKey = key;
+
+      const today = new Date();
+      const label = d.toDateString() === today.toDateString()
+        ? "امروز"
+        : d.toLocaleDateString("fa-IR", { day: "numeric", month: "long" });
+
+      const pill = document.createElement("div");
+      pill.className = "date-pill";
+      pill.textContent = label;
+      target.appendChild(pill);
+    }
+
+    // رندر ایمن پیام‌ها (بدون innerHTML برای پیشگیری از XSS)
+    function renderMessage(data, opts = {}) {
+      if (!data) return false;
+      if (data.id && seenIds.has(data.id)) return false;
+      if (data.id) seenIds.add(data.id);
+
+      const target = opts.target || messagesEl;
+      const ts = Number(data.time) || Date.now();
+      maybeInsertDateDivider(ts, target);
+
+      const senderName = data.sender || "ناشناس";
+      const sKey = data.senderKey || userKeySync(senderName);
+      const isMine = sKey === currentUserKey || senderName === currentUser;
+      const userColor = getUserColor(senderName);
+
+      const row = document.createElement("div");
+      row.className = `msg-row ${isMine ? "outgoing" : "incoming"}${opts.noAnim ? " no-anim" : ""}`;
+
+      // آواتار دایره‌ای با پشتیبانی از عکس پروفایل زنده
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.dataset.userKey = sKey;
+      avatar.dataset.userName = senderName;
+      fillAvatarEl(avatar, senderName, userProfiles[sKey] || "");
+      avatar.onclick = () => {
+        const src = userProfiles[sKey];
+        if (isSafeImageSrc(src)) openLightbox(src, senderName);
+      };
+      row.appendChild(avatar);
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+
+      const header = document.createElement("div");
+      header.className = "bubble-header";
+
+      const senderEl = document.createElement("span");
+      senderEl.className = "sender-name";
+      senderEl.style.color = userColor;
+      senderEl.textContent = senderName;
+
+      const actions = document.createElement("div");
+      actions.className = "bubble-actions";
+
+      if (data.text) {
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "action-chip";
+        copyBtn.type = "button";
+        copyBtn.textContent = "کپی";
+        copyBtn.onclick = () => {
+          navigator.clipboard?.writeText(data.text).then(() => showToast("متن کپی شد")).catch(() => {});
+        };
+        actions.appendChild(copyBtn);
+      }
+
+      const replyBtn = document.createElement("button");
+      replyBtn.className = "action-chip";
+      replyBtn.type = "button";
+      replyBtn.textContent = "پاسخ ↩";
+      replyBtn.onclick = () => setReply({
+        sender: senderName,
+        text: data.text || (data.isGif ? "گیف" : "تصویر")
+      });
+      actions.appendChild(replyBtn);
+
+      header.append(senderEl, actions);
+      bubble.appendChild(header);
+
+      if (data.replyTo && data.replyTo.sender) {
+        const rq = document.createElement("div");
+        rq.className = "reply-quote";
+
+        const rqAuthor = document.createElement("div");
+        rqAuthor.className = "reply-quote-author";
+        rqAuthor.textContent = data.replyTo.sender;
+
+        const rqText = document.createElement("div");
+        rqText.className = "reply-quote-text";
+        rqText.textContent = data.replyTo.text || "";
+
+        rq.append(rqAuthor, rqText);
+        bubble.appendChild(rq);
+      }
+
+      if (data.media && isSafeImageSrc(data.media)) {
+        const wrap = document.createElement("div");
+        wrap.className = "msg-media-wrap";
+
+        const img = document.createElement("img");
+        img.className = "msg-media";
+        img.src = data.media;
+        img.loading = "lazy";
+        img.alt = data.isGif ? "گیف" : "تصویر";
+        img.onclick = () => openLightbox(data.media, `ارسال‌شده توسط ${senderName}`);
+        wrap.appendChild(img);
+
+        if (data.isGif) {
+          const badge = document.createElement("span");
+          badge.className = "gif-badge";
+          badge.textContent = "GIF";
+          wrap.appendChild(badge);
+        }
+        bubble.appendChild(wrap);
+      }
+
+      if (data.text) {
+        const textEl = document.createElement("div");
+        textEl.className = "msg-text";
+        textEl.textContent = data.text;
+        bubble.appendChild(textEl);
+      }
+
+      const footer = document.createElement("div");
+      footer.className = "msg-footer";
+
+      const timeEl = document.createElement("span");
+      timeEl.textContent = new Date(ts).toLocaleTimeString("fa-IR", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      footer.appendChild(timeEl);
+
+      if (isMine) {
+        const ticks = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        ticks.setAttribute("viewBox", "0 0 24 24");
+        ticks.setAttribute("class", "ticks");
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M18 7l-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41L6 19l1.41-1.41L1.83 12 .41 13.41z");
+        ticks.appendChild(path);
+        footer.appendChild(ticks);
+      }
+
+      bubble.appendChild(footer);
+      row.appendChild(bubble);
+      target.appendChild(row);
+
+      cachedMessagesCount++;
+      if (!opts.skipScroll) {
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+      return true;
+    }
+
+    function setReply(replyObj) {
+      pendingReply = replyObj;
+      $("replyBarTitle").textContent = `پاسخ به ${replyObj.sender}`;
+      $("replyBarText").textContent = replyObj.text;
+      replyBar.style.display = "flex";
+      msgInput.focus();
+    }
+
+    function clearReply() {
+      pendingReply = null;
+      replyBar.style.display = "none";
+    }
+
+    function clearMediaPreview() {
+      pendingMedia = null;
+      mediaPreviewBar.style.display = "none";
+      mediaPreviewThumb.style.display = "none";
+    }
+
+    async function handleSend() {
+      const text = msgInput.value.trim();
+      if (!text && !pendingMedia) return;
+
+      if (!fbRoomMessagesRef || !fbPush || !fbSet) {
+        showToast("هنوز به سرور متصل نیستی؛ اتصال اینترنت یا تغییر IP را بررسی کن");
+        return;
+      }
+
+      const payload = {
+        sender: currentUser,
+        senderKey: currentUserKey,
+        time: Date.now()
+      };
+      if (text) payload.text = text;
+      if (pendingReply) payload.replyTo = pendingReply;
+      if (pendingMedia) {
+        payload.media = pendingMedia.dataUrl;
+        payload.isGif = pendingMedia.isGif;
+      }
+
+      msgInput.value = "";
+      autoResizeTextarea();
+      clearReply();
+      clearMediaPreview();
+      emojiPopover.classList.remove("open");
+
+      // تولید کلید یکتا سمت کلاینت تا پیام هم‌زمان در DOM و IndexedDB ذخیره شود و تکراری نمایش داده نشود
+      const newMsgRef = fbPush(fbRoomMessagesRef);
+      const msgObj = { id: newMsgRef.key, ...payload };
+      renderMessage(msgObj);
+      await dbPutMessage(currentRoomHash, msgObj);
+      syncMyAvatarUI();
+      try {
+        await fbSet(newMsgRef, payload);
+      } catch (err) {
+        console.error(err);
+        showToast("خطا در ارسال به سرور — اتصال یا قوانین Firebase را بررسی کن");
+      }
+    }
+
+    function compressImage(file, maxWidth = 720, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function processImageFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      if (file.type === "image/gif") {
+        if (file.size > 1.5 * 1024 * 1024) {
+          alert("حجم فایل گیف باید کمتر از ۱.۵ مگابایت باشد. برای گیف‌های بزرگ‌تر از دکمه GIF (لینک مستقیم) استفاده کن.");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => showMediaPreview(reader.result, true);
+        reader.readAsDataURL(file);
+      } else {
+        const compressed = await compressImage(file);
+        showMediaPreview(compressed, false);
+      }
+    }
+
+    function showMediaPreview(dataUrl, isGif) {
+      pendingMedia = { dataUrl, isGif };
+      mediaPreviewThumb.src = dataUrl;
+      mediaPreviewThumb.style.display = "block";
+      $("mediaPreviewTitle").textContent = isGif ? "گیف آماده ارسال" : "تصویر آماده ارسال";
+      mediaPreviewBar.style.display = "flex";
+      msgInput.focus();
+    }
+
+    function autoResizeTextarea() {
+      msgInput.style.height = "auto";
+      msgInput.style.height = Math.min(msgInput.scrollHeight, 120) + "px";
+    }
+
+    // رویدادهای انتخاب/حذف عکس پروفایل
+    function triggerAvatarUpload() { avatarFileInput.click(); }
+
+    usernameInput.addEventListener("input", () => {
+      const n = normalizeName(usernameInput.value);
+      if (n && !currentUser && !draftAvatarPicked) {
+        currentUserAvatar = getLocalAvatarForUser(userKeySync(n)) || "";
+      }
+      syncMyAvatarUI();
+    });
+
+    loginProfilePreview.addEventListener("click", triggerAvatarUpload);
+    $("loginPickAvatarBtn").addEventListener("click", triggerAvatarUpload);
+    loginClearAvatarBtn.addEventListener("click", async () => {
+      draftAvatarPicked = false;
+      await saveMyProfileAvatar("", false);
+      showToast("عکس پروفایل حذف شد");
+    });
+
+    myProfileBtn.addEventListener("click", () => {
+      syncMyAvatarUI();
+      profileModal.classList.add("open");
+    });
+    profileModalAvatar.addEventListener("click", () => {
+      if (isSafeImageSrc(currentUserAvatar)) openLightbox(currentUserAvatar, currentUser);
+      else triggerAvatarUpload();
+    });
+    $("modalChangeAvatarBtn").addEventListener("click", triggerAvatarUpload);
+    modalRemoveAvatarBtn.addEventListener("click", async () => {
+      await saveMyProfileAvatar("", true);
+      showToast("عکس پروفایل حذف شد");
+    });
+    $("closeProfileModal").addEventListener("click", () => profileModal.classList.remove("open"));
+    profileModal.addEventListener("click", (e) => {
+      if (e.target === profileModal) profileModal.classList.remove("open");
+    });
+
+    avatarFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      avatarFileInput.value = "";
+      if (!file || !file.type.startsWith("image/")) return;
+      try {
+        const avatarDataUrl = await cropSquareAvatar(file, 160, 0.8);
+        if (!currentUser) draftAvatarPicked = true;
+        await saveMyProfileAvatar(avatarDataUrl, false);
+        showToast("عکس پروفایل ذخیره شد");
+      } catch (err) {
+        console.error(err);
+        showToast("خطا در پردازش تصویر");
+      }
+    });
+
+    // رویدادهای ورود و خروج (خروج، تاریخچه چت‌ها و میانبر حساب را حفظ می‌کند!)
+    $("joinBtn").addEventListener("click", () => enterRoom(usernameInput.value, passcodeInput.value));
+    passcodeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") enterRoom(usernameInput.value, passcodeInput.value);
+    });
+
+    $("logoutBtn").addEventListener("click", () => {
+      const sess = readLSJson(LS_KEYS.SESSION, null);
+      if (sess) {
+        // فقط ورود خودکار را خاموش می‌کنیم تا تاریخچه چت‌ها و حساب‌های ذخیره‌شده حفظ شوند
+        writeLSJson(LS_KEYS.SESSION, { ...sess, autoLogin: false });
+      }
+      location.reload();
+    });
+
+    $("sendBtn").addEventListener("click", handleSend);
+    msgInput.addEventListener("input", autoResizeTextarea);
+    msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        handleSend();
+      }
+    });
+
+    msgInput.addEventListener("paste", (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          e.preventDefault();
+          processImageFile(item.getAsFile());
+          break;
+        }
+      }
+    });
+
+    $("attachBtn").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      fileInput.value = "";
+      processImageFile(file);
+    });
+
+    $("cancelReplyBtn").addEventListener("click", clearReply);
+    $("cancelMediaBtn").addEventListener("click", clearMediaPreview);
+
+    $("emojiBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      emojiPopover.classList.toggle("open");
+    });
+    document.addEventListener("click", (e) => {
+      if (!emojiPopover.contains(e.target) && !e.target.closest("#emojiBtn")) {
+        emojiPopover.classList.remove("open");
+      }
+    });
+
+    // مودال لینک گیف
+    $("gifUrlBtn").addEventListener("click", () => {
+      gifModal.classList.add("open");
+      gifUrlInput.focus();
+    });
+    $("closeGifModal").addEventListener("click", () => gifModal.classList.remove("open"));
+    $("confirmGifUrlBtn").addEventListener("click", () => {
+      const url = gifUrlInput.value.trim();
+      if (!url.startsWith("http")) {
+        alert("لطفاً یک لینک معتبر (شروع‌شده با http یا https) وارد کن.");
+        return;
+      }
+      gifUrlInput.value = "";
+      gifModal.classList.remove("open");
+      showMediaPreview(url, true);
+    });
+
+    $("closeLightbox").addEventListener("click", () => lightboxModal.classList.remove("open"));
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+    });
+
+    messagesEl.addEventListener("scroll", () => {
+      const dist = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight;
+      scrollBottomBtn.classList.toggle("show", dist > 220);
+    });
+    scrollBottomBtn.addEventListener("click", () => {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    });
+
+    // =====================================================================
+    // ۷. راه‌اندازی اولیه و ورود خودکار کاربر قبلی
+    // =====================================================================
+    renderSavedAccounts();
+
+    const savedSession = readLSJson(LS_KEYS.SESSION, null);
+    if (savedSession && savedSession.name && savedSession.pass) {
+      usernameInput.value = savedSession.name;
+      passcodeInput.value = savedSession.pass;
+      const uKey = savedSession.userKey || userKeySync(savedSession.name);
+      currentUserAvatar = getLocalAvatarForUser(uKey) || "";
+      syncMyAvatarUI();
+
+      // اگر کاربر خودش دکمه «خروج موقت» نزده باشد، مستقیم وارد گروه شود
+      if (savedSession.autoLogin !== false) {
+        enterRoom(savedSession.name, savedSession.pass, true);
+      }
+    } else {
+      syncMyAvatarUI();
+    }
+  </script>
+</body>
+</html>

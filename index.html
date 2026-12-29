@@ -1248,6 +1248,267 @@
     }
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =====================================================================
+       چت صوتی زنده (WebRTC Mesh + Firebase Signaling)
+       ===================================================================== */
+    .voice-btn {
+      position: relative;
+    }
+    .voice-btn.active {
+      color: var(--neon-emerald);
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+    }
+    .voice-btn.live-indicator::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon-emerald);
+      box-shadow: 0 0 8px var(--neon-emerald);
+      animation: pulseDot 1.4s infinite;
+    }
+
+    .voice-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), rgba(34, 211, 238, 0.08));
+      border-bottom: 1px solid rgba(16, 185, 129, 0.26);
+      font-size: 0.78rem;
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+    .voice-bar.show {
+      display: flex;
+    }
+    .voice-bar-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .voice-live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--neon-emerald);
+      box-shadow: 0 0 10px var(--neon-emerald);
+      flex-shrink: 0;
+      animation: pulseDot 1.4s infinite;
+    }
+    .voice-bar-text {
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .voice-participants {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .voice-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(15, 20, 34, 0.72);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #d1fae5;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .voice-chip.muted {
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+    [data-theme="light"] .voice-chip {
+      background: rgba(255, 255, 255, 0.9);
+      color: #065f46;
+    }
+    .voice-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .voice-action-btn {
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--neon-emerald);
+      font-family: var(--font);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.12s;
+      white-space: nowrap;
+    }
+    .voice-action-btn:hover {
+      background: rgba(16, 185, 129, 0.24);
+    }
+    .voice-action-btn.muted {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--neon-amber);
+    }
+    .voice-action-btn.danger {
+      border-color: rgba(251, 113, 133, 0.4);
+      background: rgba(251, 113, 133, 0.14);
+      color: var(--danger);
+    }
+    .voice-action-btn.danger:hover {
+      background: rgba(251, 113, 133, 0.26);
+    }
+
+    /* =====================================================================
+       بهینه‌سازی و ریسپانسیو کامل برای نمایشگرهای موبایل
+       ===================================================================== */
+    @media (max-width: 600px) {
+      body {
+        align-items: stretch;
+      }
+
+      /* صفحه ورود در موبایل */
+      .login-wrapper {
+        padding: 12px;
+      }
+      .login-card {
+        padding: 22px 16px 20px;
+        border-radius: 18px;
+        gap: 11px;
+      }
+      .login-avatar-ring {
+        width: 82px;
+        height: 82px;
+      }
+      .login-card h1 {
+        font-size: 1.15rem;
+      }
+      .profile-picker-row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      /* پوسته اصلی چت تمام‌صفحه روی گوشی */
+      .app-shell {
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+      }
+
+      /* هدر فشرده‌تر */
+      .chat-header {
+        height: 58px;
+        padding: 0 10px;
+        gap: 6px;
+      }
+      .group-avatar-btn {
+        width: 38px;
+        height: 38px;
+      }
+      .group-meta h2 {
+        font-size: 0.88rem;
+      }
+      .group-meta .sub {
+        font-size: 0.68rem;
+      }
+      .my-profile-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.78rem;
+      }
+      .icon-btn {
+        width: 34px;
+        height: 34px;
+      }
+
+      /* نوار چت صوتی در موبایل */
+      .voice-bar {
+        padding: 7px 10px;
+        gap: 6px;
+      }
+      .voice-bar-text {
+        font-size: 0.73rem;
+      }
+      .voice-action-btn {
+        padding: 4px 9px;
+        font-size: 0.7rem;
+      }
+
+      /* حباب پیام‌ها و فضای تایپ */
+      .messages-viewport {
+        padding: 12px 8px 16px;
+        gap: 7px;
+      }
+      .msg-row {
+        max-width: 92%;
+        gap: 6px;
+      }
+      .avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 0.75rem;
+      }
+      .bubble {
+        padding: 7px 10px 6px;
+        border-radius: 14px;
+      }
+      .msg-text {
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+
+      /* نوار ارسال پیام */
+      .composer-wrap {
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+        gap: 6px;
+      }
+      .composer-input-box {
+        padding: 3px 6px;
+        border-radius: 20px;
+      }
+      #msgInput {
+        font-size: 0.88rem;
+        padding: 6px 4px;
+      }
+      .send-fab {
+        width: 40px;
+        height: 40px;
+      }
+
+      /* پنل ایموجی و مودال‌ها در عرض کم */
+      .emoji-popover {
+        right: 8px;
+        left: 8px;
+        bottom: 64px;
+        grid-template-columns: repeat(6, 1fr);
+        justify-items: center;
+      }
+      .modal-card {
+        padding: 18px 14px;
+        max-width: 94vw;
+      }
+      .scroll-bottom-btn {
+        bottom: 70px;
+        left: 12px;
+        width: 34px;
+        height: 34px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1324,6 +1585,9 @@
       </div>
 
       <div class="header-actions">
+        <button class="icon-btn voice-btn" id="voiceBtn" title="شروع / پیوستن به چت صوتی زنده">
+          <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+        </button>
         <button class="my-profile-btn" id="myProfileBtn" title="تنظیمات عکس پروفایل من">؟</button>
         <button class="icon-btn" id="themeBtn" title="تغییر تم تاریک / روشن">
           <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
@@ -1335,6 +1599,21 @@
     </header>
 
     <div class="mode-banner" id="modeBanner"></div>
+
+    <!-- نوار چت صوتی زنده -->
+    <div class="voice-bar" id="voiceBar">
+      <div class="voice-bar-info">
+        <span class="voice-live-dot"></span>
+        <span class="voice-bar-text" id="voiceBarText">چت صوتی زنده فعال است</span>
+        <div class="voice-participants" id="voiceParticipants"></div>
+      </div>
+      <div class="voice-bar-actions">
+        <button type="button" class="voice-action-btn" id="voiceJoinBtn">ورود به صدا</button>
+        <button type="button" class="voice-action-btn" id="voiceMuteBtn" style="display: none;">میکروفون روشن</button>
+        <button type="button" class="voice-action-btn danger" id="voiceLeaveBtn" style="display: none;">خروج</button>
+      </div>
+    </div>
+    <div id="voiceAudioContainer" style="display:none;"></div>
 
     <main class="messages-viewport" id="messagesEl"></main>
 
@@ -1484,6 +1763,10 @@
     let fbPush = null;
     let fbSet = null;
     let fbRef = null;
+    let fbRemove = null;
+    let fbOnDisconnect = null;
+    let fbOnChildAdded = null;
+    let fbOnValue = null;
     let isEntering = false;
     let draftAvatarPicked = false;
 
@@ -1519,6 +1802,14 @@
     const lightboxCaption = $("lightboxCaption");
     const scrollBottomBtn = $("scrollBottomBtn");
     const toastEl = $("toastEl");
+    const voiceBtn = $("voiceBtn");
+    const voiceBar = $("voiceBar");
+    const voiceBarText = $("voiceBarText");
+    const voiceParticipantsEl = $("voiceParticipants");
+    const voiceJoinBtn = $("voiceJoinBtn");
+    const voiceMuteBtn = $("voiceMuteBtn");
+    const voiceLeaveBtn = $("voiceLeaveBtn");
+    const voiceAudioContainer = $("voiceAudioContainer");
 
     // اعمال نام و لوگوی جدید گروه
     document.title = GROUP_NAME;
@@ -2017,7 +2308,7 @@
     async function connectFirebase(roomHash) {
       const [
         { initializeApp },
-        { getDatabase, ref, push, set, onChildAdded, onValue, query, limitToLast }
+        { getDatabase, ref, push, set, remove, onDisconnect, onChildAdded, onValue, query, limitToLast }
       ] = await Promise.all([
         import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
         import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")
@@ -2028,6 +2319,10 @@
       fbRef = ref;
       fbPush = push;
       fbSet = set;
+      fbRemove = remove;
+      fbOnDisconnect = onDisconnect;
+      fbOnChildAdded = onChildAdded;
+      fbOnValue = onValue;
 
       // نمایش وضعیت زنده اتصال
       onValue(ref(fbDb, ".info/connected"), (snap) => {
@@ -2083,7 +2378,317 @@
           updatedAt: Date.now()
         }).catch((err) => console.error(err));
       }
+
+      // ۴. راه‌اندازی شنونده چت صوتی زنده اتاق
+      setupVoiceListeners(roomHash);
     }
+
+
+    // =====================================================================
+    // ۵.۵ چت صوتی زنده گروهی (WebRTC Mesh + Firebase Signaling)
+    // =====================================================================
+    const ICE_SERVERS = [
+      { urls: "stun:stun.l.google.com:19302" },
+      { urls: "stun:stun1.l.google.com:19302" }
+    ];
+    let voiceActive = false;
+    let voiceMuted = false;
+    let myVoicePeerId = "";
+    let localVoiceStream = null;
+    let voiceRoomParticipants = {};
+    const voicePeers = new Map(); // peerId -> RTCPeerConnection
+    const voiceSignalSeen = new Set();
+    let voiceSignalUnsub = null;
+
+    function setupVoiceListeners(roomHash) {
+      if (!fbDb || !fbRef || !fbOnValue) return;
+      const participantsRef = fbRef(fbDb, `rooms/${roomHash}/voice/participants`);
+      fbOnValue(participantsRef, (snap) => {
+        voiceRoomParticipants = snap.val() || {};
+        renderVoiceBar();
+        if (voiceActive) {
+          syncVoicePeerConnections();
+        }
+      });
+    }
+
+    function renderVoiceBar() {
+      const entries = Object.entries(voiceRoomParticipants);
+      const count = entries.length;
+
+      voiceBtn.classList.toggle("live-indicator", count > 0 && !voiceActive);
+      voiceBtn.classList.toggle("active", voiceActive);
+
+      if (count === 0 && !voiceActive) {
+        voiceBar.classList.remove("show");
+        return;
+      }
+
+      voiceBar.classList.add("show");
+      if (voiceActive) {
+        voiceBarText.textContent = `در چت صوتی زنده (${count.toLocaleString("fa-IR")} نفر)`;
+        voiceJoinBtn.style.display = "none";
+        voiceMuteBtn.style.display = "inline-flex";
+        voiceLeaveBtn.style.display = "inline-flex";
+        voiceMuteBtn.textContent = voiceMuted ? "میکروفون خاموش" : "میکروفون روشن";
+        voiceMuteBtn.classList.toggle("muted", voiceMuted);
+      } else {
+        voiceBarText.textContent = `چت صوتی فعال (${count.toLocaleString("fa-IR")} نفر)`;
+        voiceJoinBtn.style.display = "inline-flex";
+        voiceMuteBtn.style.display = "none";
+        voiceLeaveBtn.style.display = "none";
+      }
+
+      voiceParticipantsEl.replaceChildren();
+      entries.forEach(([pid, info]) => {
+        const chip = document.createElement("span");
+        chip.className = `voice-chip${info && info.muted ? " muted" : ""}`;
+        const label = info && info.name ? info.name : "عضو";
+        chip.textContent = `${info && info.muted ? "🔇" : "🎙️"} ${label}`;
+        voiceParticipantsEl.appendChild(chip);
+      });
+    }
+
+    function createPeerConnection(remotePeerId) {
+      if (voicePeers.has(remotePeerId)) return voicePeers.get(remotePeerId);
+      const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+
+      if (localVoiceStream) {
+        localVoiceStream.getTracks().forEach((track) => {
+          pc.addTrack(track, localVoiceStream);
+        });
+      }
+
+      pc.onicecandidate = (e) => {
+        if (e.candidate && fbDb && fbPush && fbRef && fbSet && currentRoomHash) {
+          const sigRef = fbPush(fbRef(fbDb, `rooms/${currentRoomHash}/voice/signals/${remotePeerId}`));
+          fbSet(sigRef, {
+            from: myVoicePeerId,
+            type: "ice",
+            data: e.candidate.toJSON(),
+            time: Date.now()
+          }).catch(() => {});
+        }
+      };
+
+      pc.ontrack = (e) => {
+        const stream = e.streams[0];
+        if (!stream) return;
+        let audioEl = document.getElementById(`voice_audio_${remotePeerId}`);
+        if (!audioEl) {
+          audioEl = document.createElement("audio");
+          audioEl.id = `voice_audio_${remotePeerId}`;
+          audioEl.autoplay = true;
+          audioEl.playsInline = true;
+          voiceAudioContainer.appendChild(audioEl);
+        }
+        audioEl.srcObject = stream;
+        audioEl.play().catch(() => {});
+      };
+
+      pc.onconnectionstatechange = () => {
+        if (pc.connectionState === "failed" || pc.connectionState === "closed") {
+          closePeerConnection(remotePeerId);
+        }
+      };
+
+      voicePeers.set(remotePeerId, pc);
+      return pc;
+    }
+
+    function closePeerConnection(remotePeerId) {
+      const pc = voicePeers.get(remotePeerId);
+      if (pc) {
+        try { pc.close(); } catch (_) {}
+        voicePeers.delete(remotePeerId);
+      }
+      const audioEl = document.getElementById(`voice_audio_${remotePeerId}`);
+      if (audioEl) {
+        audioEl.srcObject = null;
+        audioEl.remove();
+      }
+    }
+
+    async function syncVoicePeerConnections() {
+      const activeIds = new Set(Object.keys(voiceRoomParticipants));
+      // حذف اتصال کاربرانی که خارج شده‌اند
+      for (const peerId of Array.from(voicePeers.keys())) {
+        if (!activeIds.has(peerId)) {
+          closePeerConnection(peerId);
+        }
+      }
+      // برقراری اتصال با کاربران جدید (برای جلوگیری از برخورد offer، فقط طرف با id کوچک‌تر offer می‌دهد)
+      for (const remotePeerId of activeIds) {
+        if (remotePeerId === myVoicePeerId) continue;
+        if (!voicePeers.has(remotePeerId) && myVoicePeerId < remotePeerId) {
+          const pc = createPeerConnection(remotePeerId);
+          try {
+            const offer = await pc.createOffer();
+            await pc.setLocalDescription(offer);
+            const sigRef = fbPush(fbRef(fbDb, `rooms/${currentRoomHash}/voice/signals/${remotePeerId}`));
+            await fbSet(sigRef, {
+              from: myVoicePeerId,
+              type: "offer",
+              data: { type: offer.type, sdp: offer.sdp },
+              time: Date.now()
+            });
+          } catch (err) {
+            console.error("Voice offer error:", err);
+          }
+        }
+      }
+    }
+
+    async function handleIncomingVoiceSignal(sigId, sig) {
+      if (!voiceActive || !sig || !sig.from || voiceSignalSeen.has(sigId)) return;
+      voiceSignalSeen.add(sigId);
+      const fromId = sig.from;
+      try {
+        if (sig.type === "offer") {
+          const pc = createPeerConnection(fromId);
+          await pc.setRemoteDescription(new RTCSessionDescription(sig.data));
+          const answer = await pc.createAnswer();
+          await pc.setLocalDescription(answer);
+          const sigRef = fbPush(fbRef(fbDb, `rooms/${currentRoomHash}/voice/signals/${fromId}`));
+          await fbSet(sigRef, {
+            from: myVoicePeerId,
+            type: "answer",
+            data: { type: answer.type, sdp: answer.sdp },
+            time: Date.now()
+          });
+        } else if (sig.type === "answer") {
+          const pc = voicePeers.get(fromId);
+          if (pc && pc.signalingState === "have-local-offer") {
+            await pc.setRemoteDescription(new RTCSessionDescription(sig.data));
+          }
+        } else if (sig.type === "ice") {
+          const pc = createPeerConnection(fromId);
+          if (sig.data) {
+            await pc.addIceCandidate(new RTCIceCandidate(sig.data));
+          }
+        }
+      } catch (err) {
+        console.error("Voice signal error:", err);
+      }
+    }
+
+    async function joinVoiceChat() {
+      if (voiceActive) return;
+      if (!fbDb || !fbRef || !fbSet || !currentRoomHash) {
+        showToast("اول به سرور متصل شو");
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("مرورگر شما از دسترسی به میکروفون پشتیبانی نمی‌کند (نیاز به HTTPS است).");
+        return;
+      }
+      try {
+        localVoiceStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          },
+          video: false
+        });
+      } catch (err) {
+        console.error(err);
+        showToast("اجازه دسترسی به میکروفون داده نشد");
+        return;
+      }
+
+      voiceActive = true;
+      voiceMuted = false;
+      myVoicePeerId = `${currentUserKey}_${Date.now().toString(36)}`;
+      voiceSignalSeen.clear();
+
+      const myPartRef = fbRef(fbDb, `rooms/${currentRoomHash}/voice/participants/${myVoicePeerId}`);
+      const mySigRef = fbRef(fbDb, `rooms/${currentRoomHash}/voice/signals/${myVoicePeerId}`);
+
+      try {
+        await fbSet(myPartRef, {
+          name: currentUser,
+          userKey: currentUserKey,
+          muted: false,
+          joinedAt: Date.now()
+        });
+        if (fbOnDisconnect) {
+          fbOnDisconnect(myPartRef).remove();
+          fbOnDisconnect(mySigRef).remove();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
+      voiceSignalUnsub = fbOnChildAdded(mySigRef, (snap) => {
+        handleIncomingVoiceSignal(snap.key, snap.val());
+      });
+
+      renderVoiceBar();
+      syncVoicePeerConnections();
+      showToast("وارد چت صوتی زنده شدی");
+    }
+
+    async function leaveVoiceChat() {
+      if (!voiceActive) return;
+      voiceActive = false;
+
+      if (typeof voiceSignalUnsub === "function") {
+        try { voiceSignalUnsub(); } catch (_) {}
+        voiceSignalUnsub = null;
+      }
+
+      for (const peerId of Array.from(voicePeers.keys())) {
+        closePeerConnection(peerId);
+      }
+
+      if (localVoiceStream) {
+        localVoiceStream.getTracks().forEach((t) => t.stop());
+        localVoiceStream = null;
+      }
+
+      if (fbDb && fbRef && fbRemove && currentRoomHash && myVoicePeerId) {
+        fbRemove(fbRef(fbDb, `rooms/${currentRoomHash}/voice/participants/${myVoicePeerId}`)).catch(() => {});
+        fbRemove(fbRef(fbDb, `rooms/${currentRoomHash}/voice/signals/${myVoicePeerId}`)).catch(() => {});
+      }
+
+      myVoicePeerId = "";
+      voiceMuted = false;
+      voiceSignalSeen.clear();
+      renderVoiceBar();
+      showToast("از چت صوتی خارج شدی");
+    }
+
+    function toggleVoiceMute() {
+      if (!voiceActive || !localVoiceStream) return;
+      voiceMuted = !voiceMuted;
+      localVoiceStream.getAudioTracks().forEach((t) => {
+        t.enabled = !voiceMuted;
+      });
+      if (fbDb && fbRef && fbSet && currentRoomHash && myVoicePeerId) {
+        fbSet(fbRef(fbDb, `rooms/${currentRoomHash}/voice/participants/${myVoicePeerId}`), {
+          name: currentUser,
+          userKey: currentUserKey,
+          muted: voiceMuted,
+          joinedAt: Date.now()
+        }).catch(() => {});
+      }
+      renderVoiceBar();
+    }
+
+    voiceBtn.addEventListener("click", () => {
+      if (voiceActive) leaveVoiceChat();
+      else joinVoiceChat();
+    });
+    voiceJoinBtn.addEventListener("click", joinVoiceChat);
+    voiceMuteBtn.addEventListener("click", toggleVoiceMute);
+    voiceLeaveBtn.addEventListener("click", leaveVoiceChat);
+    window.addEventListener("beforeunload", () => {
+      if (voiceActive && fbDb && fbRef && fbRemove && currentRoomHash && myVoicePeerId) {
+        fbRemove(fbRef(fbDb, `rooms/${currentRoomHash}/voice/participants/${myVoicePeerId}`)).catch(() => {});
+        fbRemove(fbRef(fbDb, `rooms/${currentRoomHash}/voice/signals/${myVoicePeerId}`)).catch(() => {});
+      }
+    });
 
     // =====================================================================
     // ۶. ورود به اتاق و بازیابی خودکار همه چت‌ها و پروفایل‌ها

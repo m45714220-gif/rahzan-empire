@@ -2303,125 +2303,42 @@
     });
 
     // =====================================================================
-    // ۵. اتصال به Firebase از طریق پروکسی Cloudflare Worker (بدون نیاز به VPN)
+    // ۵. اتصال به Firebase Realtime Database و همگام‌سازی با آرشیو محلی
     // =====================================================================
-    const PROXY_BASE = "https://rahzan-proxy.rahzanim82.workers.dev";
-
-    function createRestDb(baseUrl) {
-      const cleanBase = baseUrl.replace(/\/+$/, "");
-      const makeUrl = (path, queryObj) => {
-        const cleanPath = String(path || "").replace(/^\/+/, "");
-        let u = `${cleanBase}/${cleanPath}.json`;
-        if (queryObj && queryObj.limitToLast) {
-          u += `?orderBy="$key"&limitToLast=${encodeURIComponent(queryObj.limitToLast)}`;
-        }
-        return u;
-      };
-      const req = async (method, url, body) => {
-        const opts = { method, headers: { "Content-Type": "application/json" } };
-        if (body !== undefined) opts.body = JSON.stringify(body);
-        const res = await fetch(url, opts);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const txt = await res.text();
-        return txt ? JSON.parse(txt) : null;
-      };
-      return {
-        ref: (db, path) => ({ path: String(path || "").replace(/^\/+/, ""), _isRef: true }),
-        query: (r, ...mods) => {
-          const q = { ...r, queryObj: {} };
-          for (const m of mods) {
-            if (m && m.limitToLast) q.queryObj.limitToLast = m.limitToLast;
-          }
-          return q;
-        },
-        limitToLast: (n) => ({ limitToLast: n }),
-        push: (r) => {
-          const rand = Math.random().toString(36).slice(2, 10);
-          const key = `m_${Date.now().toString(36)}_${rand}`;
-          return { key, path: `${r.path}/${key}`, _isRef: true };
-        },
-        set: async (r, data) => req("PUT", makeUrl(r.path), data),
-        remove: async (r) => req("DELETE", makeUrl(r.path)),
-        get: async (r) => req("GET", makeUrl(r.path, r.queryObj)),
-        onDisconnect: (r) => ({ remove: () => {} })
-      };
-    }
-
     async function connectFirebase(roomHash) {
-      const rest = createRestDb(PROXY_BASE);
-      fbDb = rest;
-      fbRef = rest.ref;
-      fbPush = rest.push;
-      fbSet = rest.set;
-      fbRemove = rest.remove;
-      fbOnDisconnect = rest.onDisconnect;
+      const [
+        { initializeApp },
+        { getDatabase, ref, push, set, remove, onDisconnect, onChildAdded, onValue, query, limitToLast }
+      ] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")
+      ]);
 
-      // شبیه‌سازی onValue و onChildAdded روی REST Polling (هر ۲.۵ ثانیه)
-      const listeners = [];
-      let isConnectedState = null;
+      const app = initializeApp(FIREBASE_CONFIG);
+      fbDb = getDatabase(app);
+      fbRef = ref;
+      fbPush = push;
+      fbSet = set;
+      fbRemove = remove;
+      fbOnDisconnect = onDisconnect;
+      fbOnChildAdded = onChildAdded;
+      fbOnValue = onValue;
 
-      const setConnStatus = (ok) => {
-        if (isConnectedState === ok) return;
-        isConnectedState = ok;
-        if (ok) {
+      // نمایش وضعیت زنده اتصال
+      onValue(ref(fbDb, ".info/connected"), (snap) => {
+        const connected = Boolean(snap.val());
+        if (connected) {
           $("statusDot").classList.remove("offline");
-          $("statusText").textContent = `${currentUser} • زنده (پروکسی کلودفلر)`;
+          $("statusText").textContent = `${currentUser} • زنده (Firebase)`;
         } else {
           $("statusDot").classList.add("offline");
           $("statusText").textContent = `${currentUser} • آفلاین (نمایش آرشیو ذخیره‌شده)`;
         }
-      };
-
-      fbOnValue = (r, cb) => {
-        let stopped = false;
-        const poll = async () => {
-          if (stopped) return;
-          try {
-            const val = await rest.get(r);
-            setConnStatus(true);
-            cb({ val: () => val });
-          } catch (err) {
-            setConnStatus(false);
-          }
-        };
-        poll();
-        const timer = setInterval(poll, 2500);
-        const unsub = () => { stopped = true; clearInterval(timer); };
-        listeners.push(unsub);
-        return unsub;
-      };
-
-      fbOnChildAdded = (r, cb) => {
-        let stopped = false;
-        const seenLocal = new Set();
-        const poll = async () => {
-          if (stopped) return;
-          try {
-            const val = await rest.get(r);
-            setConnStatus(true);
-            if (val && typeof val === "object") {
-              const keys = Object.keys(val).sort();
-              for (const k of keys) {
-                if (!seenLocal.has(k)) {
-                  seenLocal.add(k);
-                  cb({ key: k, val: () => val[k] });
-                }
-              }
-            }
-          } catch (err) {
-            setConnStatus(false);
-          }
-        };
-        poll();
-        const timer = setInterval(poll, 2000);
-        const unsub = () => { stopped = true; clearInterval(timer); };
-        listeners.push(unsub);
-        return unsub;
-      };
+      });
 
       // ۱. گوش دادن به پروفایل همه اعضای اتاق و ذخیره محلی آن‌ها
-      const profilesRef = rest.ref(rest, `rooms/${roomHash}/profiles`);
-      fbOnValue(profilesRef, (snapshot) => {
+      const profilesRef = ref(fbDb, `rooms/${roomHash}/profiles`);
+      onValue(profilesRef, async (snapshot) => {
         const allProfiles = snapshot.val() || {};
         for (const [key, info] of Object.entries(allProfiles)) {
           if (info && typeof info.avatar === "string") {
@@ -2439,9 +2356,9 @@
       });
 
       // ۲. گوش دادن به ۵۰۰ پیام آخر اتاق و ادغام بی‌وقفه با آرشیو IndexedDB
-      fbRoomMessagesRef = rest.ref(rest, `rooms/${roomHash}/messages`);
-      const recentQuery = rest.query(fbRoomMessagesRef, rest.limitToLast(500));
-      fbOnChildAdded(recentQuery, (snapshot) => {
+      fbRoomMessagesRef = ref(fbDb, `rooms/${roomHash}/messages`);
+      const recentQuery = query(fbRoomMessagesRef, limitToLast(500));
+      onChildAdded(recentQuery, (snapshot) => {
         const val = snapshot.val();
         if (val) {
           const msgObj = { id: snapshot.key, ...val };
@@ -2453,9 +2370,9 @@
         }
       });
 
-      // ۳. انتشار پروفایل محلی کاربر به صورت غیرمسدودکننده
+      // ۳. انتشار پروفایل محلی کاربر به صورت غیرمسدودکننده تا دریافت پیام‌ها معطل نماند
       if (currentUserAvatar) {
-        rest.set(rest.ref(rest, `rooms/${roomHash}/profiles/${currentUserKey}`), {
+        set(ref(fbDb, `rooms/${roomHash}/profiles/${currentUserKey}`), {
           name: currentUser,
           avatar: currentUserAvatar,
           updatedAt: Date.now()
@@ -2465,6 +2382,7 @@
       // ۴. راه‌اندازی شنونده چت صوتی زنده اتاق
       setupVoiceListeners(roomHash);
     }
+
 
     // =====================================================================
     // ۵.۵ چت صوتی زنده گروهی (WebRTC Mesh + Firebase Signaling)

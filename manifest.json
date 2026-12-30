@@ -1,0 +1,19 @@
+{
+  "name": "RAHZAN EMPIRE",
+  "short_name": "RAHZAN",
+  "description": "اتاق عملیات خصوصی RAHZAN EMPIRE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#040608",
+  "theme_color": "#080b0f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

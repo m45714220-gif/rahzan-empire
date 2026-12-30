@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>RAHZAN EMPIRE</title>
   <link id="faviconLink" rel="icon" type="image/webp" />
+  <meta name="theme-color" content="#080b0f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RAHZAN EMPIRE" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" />
+  <link id="manifestLink" rel="manifest" href="manifest.json" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1509,9 +1517,2445 @@
         height: 34px;
       }
     }
+
+    /* =====================================================================
+       ارتقای ظاهری: تم «سازمان مخفی» (Classified / Dark Tactical Ops)
+       ===================================================================== */
+    :root {
+      --bg-void: #030408;
+      --bg-chat: #05070c;
+      --surface: rgba(8, 11, 18, 0.92);
+      --surface-solid: #080b12;
+      --surface-elevated: rgba(12, 16, 26, 0.96);
+      --input-bg: rgba(10, 14, 23, 0.95);
+      --border: rgba(34, 211, 238, 0.12);
+      --border-neon: rgba(34, 211, 238, 0.34);
+      --grad-out: linear-gradient(135deg, #0b1b2e 0%, #14122d 100%);
+      --bubble-in: #0b0f19;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(34, 211, 238, 0.012) 0px,
+        rgba(34, 211, 238, 0.012) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      z-index: 999;
+    }
+
+    .login-card {
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      box-shadow: 0 28px 90px rgba(0,0,0,0.85), 0 0 40px rgba(34,211,238,0.08), inset 0 0 24px rgba(34,211,238,0.03);
+    }
+    .classified-stamp {
+      align-self: center;
+      font-family: monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #fb7185;
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      background: rgba(251, 113, 133, 0.08);
+      padding: 2px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .login-badge {
+      font-family: var(--font);
+      letter-spacing: 0.04em;
+      border-radius: 6px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+    }
+    .icon-btn:hover {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.4);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.2);
+    }
+    .icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* آیکون‌های ویژه عملیات مخفی */
+    .icon-btn.danger-btn:hover {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: var(--danger);
+      box-shadow: 0 0 12px rgba(251, 113, 133, 0.2);
+    }
+    .icon-btn.stealth-active {
+      background: rgba(168, 85, 247, 0.18);
+      border-color: rgba(168, 85, 247, 0.5);
+      color: #d8b4fe;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.28);
+    }
+
+    /* دکمه حذف پیام و برچسب خودتخریب */
+    .action-chip.delete-chip {
+      color: #fb7185;
+    }
+    .action-chip.delete-chip:hover {
+      background: rgba(251, 113, 133, 0.16);
+      color: #fda4af;
+    }
+    .ttl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.64rem;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 1px 6px;
+      border-radius: 99px;
+      margin-left: 4px;
+    }
+
+    /* حالت مخفی / مات شدن پیام‌ها (Spoiler / Privacy Blur) */
+    .secret-blur .msg-text,
+    .secret-blur .msg-media,
+    .secret-blur .poll-card {
+      filter: blur(8px);
+      transition: filter 0.2s ease;
+      cursor: pointer;
+    }
+    .secret-blur .msg-row:hover .msg-text,
+    .secret-blur .msg-row:hover .msg-media,
+    .secret-blur .msg-row:hover .poll-card {
+      filter: blur(0);
+    }
+
+    /* =====================================================================
+       کارت نظرسنجی (Polls)
+       ===================================================================== */
+    .poll-card {
+      margin: 4px 0 6px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: rgba(3, 6, 12, 0.55);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 220px;
+    }
+    .poll-question {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .poll-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.81rem;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: right;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .poll-option:hover {
+      border-color: var(--neon-cyan);
+    }
+    .poll-option.voted {
+      border-color: var(--neon-cyan);
+      background: rgba(34, 211, 238, 0.1);
+    }
+    .poll-bar-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(168, 85, 247, 0.22));
+      pointer-events: none;
+      transition: width 0.28s ease;
+      z-index: 0;
+    }
+    .poll-opt-label, .poll-opt-pct {
+      position: relative;
+      z-index: 1;
+    }
+    .poll-opt-pct {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      flex-shrink: 0;
+    }
+    .poll-meta {
+      font-size: 0.69rem;
+      color: var(--text-secondary);
+      text-align: left;
+    }
+
+    /* =====================================================================
+       تماس تصویری زنده (WebRTC Video Overlay)
+       ===================================================================== */
+    .video-overlay {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      background: rgba(3, 5, 10, 0.96);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.3);
+      z-index: 14;
+      max-height: 46dvh;
+      overflow-y: auto;
+    }
+    .video-overlay.show {
+      display: flex;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+    }
+    .video-tile {
+      position: relative;
+      background: #0a0f1c;
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-tile video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .video-tile-name {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.68);
+      color: #e2e8f0;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* مودال ایجاد نظرسنجی */
+    .poll-opt-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ttl-select {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.72rem;
+      border-radius: 8px;
+      padding: 4px 6px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       تم جدید «ENCRYPTED CHANNEL» (الهام‌گرفته از تصویر ارسالی کاربر)
+       سبز زمردی + طلایی/کهربایی + پس‌زمینه شطرنجی تکتیکال + ناوبری پایین
+       ===================================================================== */
+    :root {
+      --bg-void: #070b0a;
+      --bg-chat: #080d0c;
+      --dot-color: rgba(16, 185, 129, 0.08);
+
+      --surface: rgba(10, 16, 15, 0.94);
+      --surface-solid: #0a100f;
+      --surface-elevated: rgba(13, 21, 20, 0.97);
+      --surface-hover: rgba(16, 185, 129, 0.12);
+
+      --input-bg: rgba(9, 14, 13, 0.96);
+      --border: rgba(16, 185, 129, 0.22);
+      --border-neon: rgba(52, 211, 153, 0.45);
+
+      --text: #e6f4ef;
+      --text-secondary: #8aa39b;
+      --text-muted: #536b64;
+
+      --neon-cyan: #34d399;       /* emerald primary */
+      --neon-violet: #d4a056;     /* tactical amber/gold */
+      --neon-emerald: #10b981;
+      --neon-amber: #e2a754;
+      --danger: #f87171;
+
+      --grad-brand: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+      --grad-out: linear-gradient(135deg, #171f20 0%, #1d2324 100%);
+
+      --bubble-out-border: rgba(212, 160, 86, 0.48);
+      --bubble-out-meta: #d4a056;
+      --bubble-in: #0e1615;
+      --bubble-in-border: rgba(52, 211, 153, 0.45);
+      --bubble-in-meta: #34d399;
+
+      --reply-bg: rgba(16, 185, 129, 0.08);
+      --date-pill-bg: rgba(10, 18, 16, 0.9);
+      --glow-cyan: 0 0 18px rgba(52, 211, 153, 0.28);
+      --glow-avatar: 0 0 0 1.5px rgba(52, 211, 153, 0.6), 0 0 18px rgba(16, 185, 129, 0.2);
+    }
+
+    body {
+      background-color: var(--bg-void);
+      background-image:
+        linear-gradient(rgba(16, 185, 129, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.09), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(212, 160, 86, 0.06), transparent 45%);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+    }
+    body::after { display: none; }
+
+    .messages-viewport {
+      background-color: var(--bg-chat);
+      background-image:
+        linear-gradient(rgba(16, 185, 129, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.055) 1px, transparent 1px);
+      background-size: 26px 26px;
+      padding: 14px 12px 16px;
+    }
+
+    /* هدر جدید شبیه تصویر مرجع */
+    .enc-header {
+      background: linear-gradient(180deg, rgba(10, 17, 15, 0.98), rgba(8, 13, 12, 0.94));
+      border-bottom: 1px solid rgba(52, 211, 153, 0.24);
+      padding: 8px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+      z-index: 12;
+    }
+    .enc-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.66rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+    }
+    .enc-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .enc-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .enc-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #34d399;
+      text-shadow: 0 0 18px rgba(52, 211, 153, 0.25);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .enc-session {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.63rem;
+      color: var(--neon-amber);
+      letter-spacing: 0.06em;
+    }
+    .enc-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .enc-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.61rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.04em;
+    }
+    .enc-chip.amber {
+      color: #e2a754;
+      border: 1px solid rgba(226, 167, 84, 0.45);
+      background: rgba(226, 167, 84, 0.08);
+    }
+    .enc-chip.green {
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.08);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* پیام‌های incoming (زمردی) و outgoing (کهربایی/طلایی) */
+    .msg-row.incoming .bubble {
+      background: rgba(11, 20, 18, 0.92);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      border-radius: 10px;
+      border-bottom-left-radius: 3px;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.08);
+    }
+    .msg-row.outgoing .bubble {
+      background: rgba(22, 26, 28, 0.94);
+      border: 1px solid rgba(212, 160, 86, 0.46);
+      border-radius: 10px;
+      border-bottom-right-radius: 3px;
+      box-shadow: 0 0 16px rgba(212, 160, 86, 0.06);
+    }
+    .sender-name {
+      color: #34d399 !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+    .msg-row.outgoing .msg-footer { color: #d4a056; }
+    .msg-row.incoming .msg-footer { color: #34d399; }
+
+    /* نوار تایپ پایین شبیه تصویر مرجع: [📎] [کادر پیام] [🎙️ ویس چت] [🚀 ارسال] */
+    .enc-composer {
+      background: #09100e;
+      border-top: 1px solid rgba(52, 211, 153, 0.22);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 12;
+      flex-shrink: 0;
+    }
+    .enc-attach-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 21, 0.9);
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.16s, color 0.16s, background 0.16s;
+    }
+    .enc-attach-btn:hover {
+      border-color: #34d399;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.1);
+    }
+    .enc-input-box {
+      flex: 1;
+      background: rgba(8, 13, 12, 0.96);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      border-radius: 10px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+    }
+    .enc-input-box:focus-within {
+      border-color: #34d399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.14);
+    }
+    .enc-input-box #msgInput {
+      font-size: 0.88rem;
+      padding: 4px 2px;
+      max-height: 92px;
+    }
+    .enc-voice-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 4px 8px;
+      min-width: 58px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(16, 185, 129, 0.08);
+      color: #34d399;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.56rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .enc-voice-btn:hover {
+      background: rgba(16, 185, 129, 0.18);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.25);
+    }
+    .enc-voice-btn.active {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: #6ee7b7;
+      color: #a7f3d0;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+    }
+    .enc-voice-btn.live-indicator {
+      border-color: #e2a754;
+      color: #e2a754;
+    }
+    .enc-voice-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+    .enc-send-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      width: 52px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #052e16;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.58rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: filter 0.15s, transform 0.12s;
+    }
+    .enc-send-btn:hover { filter: brightness(1.12); }
+    .enc-send-btn:active { transform: scale(0.95); }
+    .enc-send-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: #052e16;
+      transform: scaleX(-1);
+    }
+
+    /* نوار ناوبری پایین صفحه (Bottom Dock) دقیقاً مشابه تصویر مرجع */
+    .bottom-dock {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+      background: #070b0a;
+      border-top: 1px solid rgba(52, 211, 153, 0.22);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 13;
+      flex-shrink: 0;
+    }
+    .dock-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 2px;
+      border: none;
+      background: transparent;
+      color: #7c968e;
+      font-family: var(--font);
+      font-size: 0.66rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .dock-item svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+    .dock-item:hover {
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.08);
+    }
+    .dock-item.active,
+    .dock-item.stealth-active {
+      color: #34d399;
+      text-shadow: 0 0 10px rgba(52, 211, 153, 0.4);
+    }
+    .dock-item.danger-dock:hover {
+      color: #f87171;
+      background: rgba(248, 113, 113, 0.1);
+    }
+    .enc-warning-bar {
+      background: rgba(226, 167, 84, 0.08);
+      border-top: 1px solid rgba(226, 167, 84, 0.25);
+      color: #e2a754;
+      font-size: 0.68rem;
+      text-align: center;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .enc-warning-bar select {
+      background: rgba(10, 16, 15, 0.9);
+      border: 1px solid rgba(226, 167, 84, 0.45);
+      color: #e2a754;
+      border-radius: 5px;
+      font-size: 0.66rem;
+      padding: 1px 5px;
+      font-family: var(--font);
+    }
+
+    /* =====================================================================
+       نسخه ۶: بازطراحی مینیمال، تمیز و مدرن (Ultra-Clean Dark Stealth UI)
+       بدون شلوغی، بدون نوشته‌های اضافی، آیکون‌های خطی (Stroke) یکدست
+       ===================================================================== */
+    :root {
+      --bg-void: #07090e;
+      --bg-chat: #0a0d14;
+      --surface: #0e121b;
+      --surface-solid: #0e121b;
+      --surface-elevated: #141926;
+      --surface-hover: rgba(255, 255, 255, 0.06);
+
+      --input-bg: #121722;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+
+      --text: #f3f4f6;
+      --text-secondary: #8b95a7;
+      --text-muted: #5a6475;
+
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.35);
+      --danger: #ef4444;
+      --amber: #f59e0b;
+
+      --bubble-in: #121722;
+      --bubble-in-border: rgba(255, 255, 255, 0.07);
+      --bubble-out: #17202c;
+      --bubble-out-border: rgba(255, 255, 255, 0.12);
+    }
+
+    body {
+      background: var(--bg-void) !important;
+      background-image: none !important;
+      color: var(--text);
+    }
+    body::after { display: none !important; }
+
+    .app-shell {
+      background: var(--bg-chat) !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65) !important;
+    }
+
+    .neon-top-line::before {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+      opacity: 1;
+    }
+
+    /* صفحه ورود مینیمال و مرموز */
+    .login-card {
+      background: #0e121b !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.75) !important;
+      backdrop-filter: none !important;
+    }
+    .classified-stamp, .login-badge {
+      display: none !important;
+    }
+    .login-avatar-ring {
+      background: #141926 !important;
+      border: 1px solid var(--border-strong) !important;
+      box-shadow: none !important;
+      padding: 4px !important;
+    }
+    .login-card h1 {
+      background: none !important;
+      -webkit-text-fill-color: #f3f4f6 !important;
+      color: #f3f4f6 !important;
+      letter-spacing: 0.12em !important;
+      font-size: 1.2rem !important;
+    }
+    .btn-primary {
+      background: #f3f4f6 !important;
+      color: #07090e !important;
+      box-shadow: none !important;
+      border-radius: 12px !important;
+      font-weight: 700 !important;
+    }
+    .btn-primary:hover {
+      background: #ffffff !important;
+      filter: none !important;
+      box-shadow: 0 0 20px rgba(255,255,255,0.12) !important;
+    }
+
+    /* هدر فوق‌العاده تمیز */
+    .enc-header {
+      background: var(--surface) !important;
+      border-bottom: 1px solid var(--border) !important;
+      padding: 10px 14px !important;
+      gap: 0 !important;
+    }
+    .enc-topbar, .enc-session, .enc-badges {
+      display: none !important;
+    }
+    .enc-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .group-avatar-btn {
+      width: 38px !important;
+      height: 38px !important;
+      background: #141926 !important;
+      border: 1px solid var(--border-strong) !important;
+      box-shadow: none !important;
+      padding: 2px !important;
+    }
+    .enc-title {
+      font-size: 0.96rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.08em !important;
+      color: #f3f4f6 !important;
+      text-shadow: none !important;
+    }
+
+    /* نشانگر اختصاصی وضعیت اتصال (آنلاین/آفلاین) گوشه‌ی هدر */
+    .conn-icon-badge {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .conn-icon-badge svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .conn-icon-badge.offline {
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .conn-icon-badge::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .icon-btn {
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 10px !important;
+      border: 1px solid var(--border) !important;
+      background: var(--input-bg) !important;
+      color: var(--text-secondary) !important;
+      box-shadow: none !important;
+    }
+    .icon-btn:hover {
+      color: var(--text) !important;
+      border-color: var(--border-strong) !important;
+      background: var(--surface-hover) !important;
+      box-shadow: none !important;
+    }
+    .icon-btn svg {
+      width: 16px !important;
+      height: 16px !important;
+      fill: none !important;
+      stroke: currentColor !important;
+      stroke-width: 1.9 !important;
+      stroke-linecap: round !important;
+      stroke-linejoin: round !important;
+    }
+    .my-profile-btn {
+      width: 34px !important;
+      height: 34px !important;
+      border: 1px solid var(--border-strong) !important;
+      background: var(--input-bg) !important;
+      color: var(--text) !important;
+      font-size: 0.8rem !important;
+      box-shadow: none !important;
+    }
+
+    /* بوم چت تمیز */
+    .messages-viewport {
+      background: var(--bg-chat) !important;
+      background-image: none !important;
+      padding: 14px 12px !important;
+      gap: 8px !important;
+    }
+    .msg-row.incoming .bubble {
+      background: var(--bubble-in) !important;
+      border: 1px solid var(--bubble-in-border) !important;
+      border-radius: 14px !important;
+      border-bottom-left-radius: 4px !important;
+      box-shadow: none !important;
+    }
+    .msg-row.outgoing .bubble {
+      background: var(--bubble-out) !important;
+      border: 1px solid var(--bubble-out-border) !important;
+      border-radius: 14px !important;
+      border-bottom-right-radius: 4px !important;
+      box-shadow: none !important;
+    }
+    .sender-name {
+      color: #9ca3af !important;
+      font-family: var(--font) !important;
+      font-size: 0.72rem !important;
+      font-weight: 600 !important;
+    }
+    .msg-row.outgoing .msg-footer,
+    .msg-row.incoming .msg-footer {
+      color: var(--text-muted) !important;
+    }
+
+    /* نوار تایپ و ویس چت تمیز */
+    .enc-warning-bar {
+      background: var(--surface) !important;
+      border-top: 1px solid var(--border) !important;
+      color: var(--text-secondary) !important;
+      padding: 5px 12px !important;
+      font-size: 0.69rem !important;
+    }
+    .enc-warning-bar select {
+      background: var(--input-bg) !important;
+      border: 1px solid var(--border-strong) !important;
+      color: var(--text) !important;
+      border-radius: 6px !important;
+      padding: 2px 6px !important;
+    }
+    .enc-composer {
+      background: var(--surface) !important;
+      border-top: 1px solid var(--border) !important;
+      padding: 8px 10px !important;
+      gap: 7px !important;
+    }
+    .enc-attach-btn, .enc-voice-btn {
+      width: 40px !important;
+      min-width: 40px !important;
+      height: 40px !important;
+      border-radius: 12px !important;
+      border: 1px solid var(--border) !important;
+      background: var(--input-bg) !important;
+      color: var(--text-secondary) !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+    .enc-voice-btn span { display: none !important; }
+    .enc-attach-btn:hover, .enc-voice-btn:hover {
+      color: var(--text) !important;
+      border-color: var(--border-strong) !important;
+      background: var(--surface-hover) !important;
+    }
+    .enc-voice-btn.active {
+      background: var(--accent-soft) !important;
+      border-color: var(--accent-border) !important;
+      color: var(--accent) !important;
+    }
+    .enc-attach-btn svg, .enc-voice-btn svg {
+      width: 18px !important;
+      height: 18px !important;
+      fill: none !important;
+      stroke: currentColor !important;
+      stroke-width: 1.9 !important;
+      stroke-linecap: round !important;
+      stroke-linejoin: round !important;
+    }
+    .enc-input-box {
+      background: var(--input-bg) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
+      min-height: 40px !important;
+      padding: 2px 10px !important;
+    }
+    .enc-input-box:focus-within {
+      border-color: var(--border-strong) !important;
+      box-shadow: none !important;
+    }
+    .enc-send-btn {
+      width: 40px !important;
+      height: 40px !important;
+      border-radius: 12px !important;
+      background: #f3f4f6 !important;
+      color: #07090e !important;
+      border: none !important;
+    }
+    .enc-send-btn span { display: none !important; }
+    .enc-send-btn svg {
+      width: 17px !important;
+      height: 17px !important;
+      fill: none !important;
+      stroke: #07090e !important;
+      stroke-width: 2 !important;
+      stroke-linecap: round !important;
+      stroke-linejoin: round !important;
+      transform: none !important;
+    }
+
+    /* نوار ناوبری پایین (Bottom Dock) تمیز و شیک */
+    .bottom-dock {
+      background: #090c12 !important;
+      border-top: 1px solid var(--border) !important;
+      padding: 7px 6px calc(7px + env(safe-area-inset-bottom)) !important;
+    }
+    .dock-item {
+      color: var(--text-muted) !important;
+      font-size: 0.65rem !important;
+      gap: 4px !important;
+    }
+    .dock-item svg {
+      width: 18px !important;
+      height: 18px !important;
+      fill: none !important;
+      stroke: currentColor !important;
+      stroke-width: 1.8 !important;
+      stroke-linecap: round !important;
+      stroke-linejoin: round !important;
+    }
+    .dock-item:hover {
+      color: var(--text) !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+    }
+    .dock-item.active,
+    .dock-item.stealth-active {
+      color: var(--accent) !important;
+      text-shadow: none !important;
+    }
+    .dock-item.danger-dock:hover {
+      color: var(--danger) !important;
+      background: rgba(239, 68, 68, 0.08) !important;
+    }
+
+    /* =====================================================================
+       نسخه ۷: تم سینمایی، تاریک و دلهره‌آور (Black-Ops / Classified Archive)
+       فقط تم تاریک — بدون تم روشن — کنتراست بالا — آیکون‌های اختصاصی هندسی
+       ===================================================================== */
+    :root {
+      --bg-void: #020203;
+      --bg-chat: #050507;
+      --surface: #090a0d;
+      --surface-solid: #090a0d;
+      --surface-elevated: #0e1015;
+      --surface-hover: rgba(255, 255, 255, 0.05);
+
+      --input-bg: #0c0d11;
+      --border: rgba(255, 255, 255, 0.075);
+      --border-strong: rgba(255, 255, 255, 0.16);
+
+      --text: #e8e9ed;
+      --text-secondary: #7b808c;
+      --text-muted: #4a4f59;
+
+      --accent: #e11d48;          /* crimson threat/alert */
+      --accent-emerald: #10b981;  /* live signal */
+      --accent-amber: #f59e0b;
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.14);
+
+      --bubble-in: #0b0c10;
+      --bubble-in-border: rgba(255, 255, 255, 0.07);
+      --bubble-out: #121318;
+      --bubble-out-border: rgba(255, 255, 255, 0.13);
+    }
+
+    body {
+      background: #020203 !important;
+      background-image: radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.06), transparent 55%) !important;
+      color: var(--text) !important;
+    }
+
+    /* ویگنت تاریک و سینمایی دور صفحه */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.72) 100%);
+      z-index: 50;
+    }
+
+    .app-shell {
+      background: #050507 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.92), 0 0 1px rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .neon-top-line::before {
+      height: 1px !important;
+      background: linear-gradient(90deg, transparent, rgba(225, 29, 72, 0.55), transparent) !important;
+    }
+
+    /* صفحه ورود سینمایی */
+    .login-card {
+      background: #08090c !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      border-radius: 16px !important;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95) !important;
+    }
+    .login-avatar-ring {
+      background: #0e1015 !important;
+      border: 1px solid rgba(225, 29, 72, 0.35) !important;
+      box-shadow: 0 0 30px rgba(225, 29, 72, 0.12) !important;
+    }
+    .login-card h1 {
+      letter-spacing: 0.18em !important;
+      font-weight: 800 !important;
+      color: #f4f4f5 !important;
+    }
+    .btn-primary {
+      background: #e11d48 !important;
+      color: #ffffff !important;
+      border-radius: 10px !important;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.22) !important;
+    }
+    .btn-primary:hover {
+      background: #f43f5e !important;
+      box-shadow: 0 10px 28px rgba(225, 29, 72, 0.36) !important;
+    }
+
+    /* هدر تاریک و مینیمال */
+    .enc-header {
+      background: #08090c !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+      padding: 11px 14px !important;
+    }
+    .enc-title {
+      letter-spacing: 0.14em !important;
+      font-size: 0.92rem !important;
+      color: #f4f4f5 !important;
+    }
+    .group-avatar-btn {
+      border: 1px solid rgba(225, 29, 72, 0.35) !important;
+      background: #0d0e12 !important;
+    }
+
+    /* نشانگر وضعیت اتصال گوشه‌ی هدر */
+    .conn-icon-badge {
+      background: #0d0e12 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      color: var(--accent-emerald) !important;
+      border-radius: 8px !important;
+    }
+    .conn-icon-badge.offline {
+      color: var(--accent-amber) !important;
+      border-color: rgba(245, 158, 11, 0.35) !important;
+    }
+
+    .icon-btn {
+      border-radius: 8px !important;
+      background: #0d0e12 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      color: #9ca3af !important;
+    }
+    .icon-btn:hover {
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.2) !important;
+      background: #14161d !important;
+    }
+    .icon-btn.danger-btn:hover {
+      color: #fb7185 !important;
+      border-color: rgba(225, 29, 72, 0.45) !important;
+      background: var(--danger-soft) !important;
+    }
+
+    /* حباب پیام‌ها با حس فایل محرمانه */
+    .messages-viewport {
+      background: #050507 !important;
+      padding: 16px 12px !important;
+    }
+    .msg-row.incoming .bubble {
+      background: #0b0c10 !important;
+      border: 1px solid rgba(255, 255, 255, 0.07) !important;
+      border-right: 2px solid rgba(255, 255, 255, 0.16) !important;
+      border-radius: 6px !important;
+    }
+    .msg-row.outgoing .bubble {
+      background: #111217 !important;
+      border: 1px solid rgba(255, 255, 255, 0.11) !important;
+      border-left: 2px solid rgba(225, 29, 72, 0.65) !important;
+      border-radius: 6px !important;
+    }
+    .sender-name {
+      color: #a1a1aa !important;
+      letter-spacing: 0.04em !important;
+    }
+
+    /* نوار تایپ و ناوبری پایین */
+    .enc-warning-bar {
+      background: #07080a !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+      color: #71717a !important;
+    }
+    .enc-composer {
+      background: #08090c !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+    }
+    .enc-attach-btn, .enc-voice-btn {
+      border-radius: 8px !important;
+      background: #0d0e12 !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      color: #a1a1aa !important;
+    }
+    .enc-voice-btn.active {
+      background: rgba(16, 185, 129, 0.14) !important;
+      border-color: rgba(16, 185, 129, 0.45) !important;
+      color: #34d399 !important;
+    }
+    .enc-input-box {
+      border-radius: 8px !important;
+      background: #0d0e12 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .enc-send-btn {
+      border-radius: 8px !important;
+      background: #e11d48 !important;
+      color: #fff !important;
+    }
+    .enc-send-btn svg {
+      stroke: #ffffff !important;
+    }
+
+    .bottom-dock {
+      background: #050608 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+    }
+    .dock-item {
+      color: #52525b !important;
+      border-radius: 8px !important;
+    }
+    .dock-item:hover {
+      color: #e4e4e7 !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+    }
+    .dock-item.danger-dock {
+      color: #9f1239 !important;
+    }
+    .dock-item.danger-dock:hover {
+      color: #fb7185 !important;
+      background: var(--danger-soft) !important;
+    }
+
+    /* =====================================================================
+       نسخه ۸ (نهایی): پیاده‌سازی دقیق تصاویر مرجع + PWA (قابل نصب)
+       ===================================================================== */
+    :root {
+      --bg-void: #040608;
+      --bg-chat: #070a0f;
+      --surface: #0b0f14;
+      --surface-elevated: #11171f;
+      --input-bg: #0c1117;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+
+      --text: #f1f5f9;
+      --text-secondary: #8a94a6;
+      --text-muted: #5b6575;
+
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --crimson: #e11d48;
+      --crimson-dark: #9f1239;
+      --crimson-soft: rgba(225, 29, 72, 0.14);
+
+      --bubble-in: #1f2733;
+      --bubble-in-border: rgba(148, 163, 184, 0.18);
+      --bubble-out: #23191d;
+      --bubble-out-border: rgba(225, 29, 72, 0.24);
+    }
+
+    body {
+      background: #040608 !important;
+      background-image:
+        radial-gradient(circle at 50% 8%, rgba(225, 29, 72, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.04) 0%, transparent 50%) !important;
+      color: var(--text) !important;
+    }
+
+    body::before {
+      display: none !important;
+    }
+
+    .app-shell {
+      background: #070a0f !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.92) !important;
+    }
+
+    .neon-top-line::before {
+      display: none !important;
+    }
+
+    /* ==================== صفحه ورود (دقیقاً مطابق تصویر دوم) ==================== */
+    .login-wrapper {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(190, 24, 56, 0.16) 0%, transparent 40%),
+        #050608 !important;
+      padding: 20px 16px !important;
+    }
+    .login-card {
+      max-width: 400px !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 12px 6px !important;
+      gap: 14px !important;
+    }
+    .classified-stamp, .login-badge, .login-card > p {
+      display: none !important;
+    }
+    .login-avatar-ring {
+      width: 132px !important;
+      height: 132px !important;
+      padding: 6px !important;
+      background: linear-gradient(145deg, #272b33, #0e1014) !important;
+      border: 2px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow: 0 0 42px rgba(225, 29, 72, 0.22), inset 0 0 18px rgba(0, 0, 0, 0.8) !important;
+      margin: 0 auto 4px !important;
+    }
+    .login-card h1 {
+      font-size: 1.42rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.12em !important;
+      color: #f8fafc !important;
+      margin-bottom: 6px !important;
+    }
+    .profile-picker-row {
+      background: #0d1117 !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      border-radius: 14px !important;
+      padding: 10px 12px !important;
+      flex-direction: row-reverse !important;
+    }
+    .profile-preview-circle {
+      width: 50px !important;
+      height: 50px !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.2) !important;
+      background: #141922 !important;
+      color: #94a3b8 !important;
+    }
+    .profile-picker-meta {
+      text-align: right !important;
+    }
+    .profile-picker-meta .title {
+      font-size: 0.86rem !important;
+      font-weight: 700 !important;
+      color: #f1f5f9 !important;
+    }
+    .profile-picker-meta .hint {
+      font-size: 0.72rem !important;
+      color: #64748b !important;
+    }
+    .btn-mini {
+      background: rgba(16, 185, 129, 0.12) !important;
+      border: 1px solid rgba(16, 185, 129, 0.45) !important;
+      color: #34d399 !important;
+      border-radius: 8px !important;
+      padding: 6px 12px !important;
+      font-size: 0.76rem !important;
+    }
+    .btn-mini.danger {
+      background: rgba(225, 29, 72, 0.14) !important;
+      border: 1px solid rgba(225, 29, 72, 0.42) !important;
+      color: #fb7185 !important;
+    }
+    .field label {
+      font-size: 0.82rem !important;
+      color: #94a3b8 !important;
+      text-align: right !important;
+      padding-inline: 2px !important;
+    }
+    .input-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon-wrap svg {
+      position: absolute;
+      left: 13px;
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: #64748b;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    .input-icon-wrap.pass-wrap svg {
+      stroke: #e11d48;
+    }
+    .field input {
+      background: #0b0e14 !important;
+      border: 1px solid rgba(255, 255, 255, 0.11) !important;
+      border-radius: 12px !important;
+      padding: 13px 14px 13px 40px !important;
+      font-size: 0.94rem !important;
+      color: #f8fafc !important;
+    }
+    .field input:focus {
+      border-color: rgba(225, 29, 72, 0.6) !important;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12) !important;
+    }
+    .remember-row {
+      font-size: 0.78rem !important;
+      color: #94a3b8 !important;
+      gap: 10px !important;
+    }
+    .remember-row input {
+      accent-color: #10b981 !important;
+      width: 16px !important;
+      height: 16px !important;
+    }
+    .btn-primary.login-submit-btn {
+      background: linear-gradient(180deg, #b91c34 0%, #881327 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(244, 63, 94, 0.45) !important;
+      border-radius: 12px !important;
+      padding: 14px !important;
+      font-size: 0.96rem !important;
+      font-weight: 700 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      box-shadow: 0 10px 30px rgba(190, 24, 56, 0.35) !important;
+    }
+    .btn-primary.login-submit-btn:hover {
+      background: linear-gradient(180deg, #cf213d 0%, #9b162d 100%) !important;
+    }
+
+    /* دکمه نصب PWA (در صفحه ورود و هدر در صورت پشتیبانی مرورگر) */
+    .pwa-install-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      font-family: var(--font);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .pwa-install-btn.show { display: inline-flex; }
+    .pwa-install-btn:hover { background: rgba(16, 185, 129, 0.22); }
+
+    /* ==================== هدر صفحه چت (دقیقاً مطابق تصویر اول) ==================== */
+    .enc-header {
+      background: #0a0e13 !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+      padding: 10px 14px !important;
+    }
+    .enc-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .header-back-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .header-back-btn:hover { background: rgba(255,255,255,0.06); }
+    .header-avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .group-avatar-btn {
+      width: 42px !important;
+      height: 42px !important;
+      padding: 0 !important;
+      border-radius: 50% !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+      background: #141922 !important;
+      box-shadow: none !important;
+    }
+    .avatar-code-pill {
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.56rem;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .enc-title {
+      font-size: 1.02rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.03em !important;
+      color: #f8fafc !important;
+    }
+
+    /* نشانگر سبز SECURE LINK گوشه هدر */
+    .secure-link-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      color: #34d399;
+      flex-shrink: 0;
+      min-width: 62px;
+      transition: color 0.2s ease;
+    }
+    .secure-link-badge svg {
+      width: 24px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .secure-link-badge .lbl {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .secure-link-badge.offline {
+      color: #f59e0b;
+    }
+
+    /* ==================== حباب پیام‌ها (دقیقاً مطابق تصویر اول) ==================== */
+    .messages-viewport {
+      background: #070a0f !important;
+      padding: 14px 12px 16px !important;
+      gap: 10px !important;
+    }
+    .date-pill {
+      background: transparent !important;
+      border: none !important;
+      color: #64748b !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+      font-size: 0.7rem !important;
+      letter-spacing: 0.08em !important;
+    }
+    .msg-row.incoming .bubble {
+      background: #1f2733 !important;
+      border: 1px solid rgba(148, 163, 184, 0.16) !important;
+      border-right: 1px solid rgba(148, 163, 184, 0.16) !important;
+      border-radius: 12px !important;
+      padding: 10px 13px 7px !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+    }
+    .msg-row.outgoing .bubble {
+      background: #23191d !important;
+      border: 1px solid rgba(225, 29, 72, 0.22) !important;
+      border-left: 1px solid rgba(225, 29, 72, 0.22) !important;
+      border-radius: 12px !important;
+      padding: 10px 13px 7px !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+    }
+    .msg-footer {
+      color: #94a3b8 !important;
+      font-size: 0.66rem !important;
+      gap: 4px !important;
+    }
+    .msg-lock-icon {
+      width: 11px;
+      height: 11px;
+      fill: currentColor;
+      opacity: 0.75;
+    }
+
+    /* ==================== نوار تایپ کپسولی پایین ==================== */
+    .enc-warning-bar {
+      display: none !important;
+    }
+    .enc-composer {
+      background: #0a0e14 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+      padding: 10px 10px !important;
+      gap: 8px !important;
+    }
+    .composer-pill-shell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #10151d;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+      padding: 4px 6px 4px 10px;
+      min-height: 48px;
+    }
+    .pill-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.15s, background 0.15s;
+    }
+    .pill-icon-btn:hover { color: #f8fafc; background: rgba(255,255,255,0.06); }
+    .pill-icon-btn.active { color: #34d399; background: rgba(16, 185, 129, 0.16); }
+    .pill-icon-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pill-input-inner {
+      flex: 1;
+      background: #0b0f16;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 99px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      min-height: 38px;
+    }
+    .pill-input-inner #msgInput {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      font-family: var(--font);
+      font-size: 0.9rem;
+      line-height: 1.4;
+      padding: 4px 0;
+      resize: none;
+      outline: none;
+      max-height: 88px;
+    }
+    .pill-send-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: #dc2626;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(220, 38, 38, 0.35);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .pill-send-btn:hover { background: #ef4444; }
+    .pill-send-btn:active { transform: scale(0.92); }
+    .pill-send-btn svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transform: translateX(-1px);
+    }
+
+    /* ==================== داک ۷ آیکونی پایین (CALL, VIDEO, POLL, HIDE, PURGE, DESTRUCT, EXIT) ==================== */
+    .bottom-dock.dock-7 {
+      background: #0c1118 !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: 18px 18px 0 0 !important;
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom)) !important;
+      display: grid !important;
+      grid-template-columns: repeat(7, 1fr) !important;
+      gap: 2px !important;
+    }
+    .dock-7 .dock-item {
+      padding: 5px 1px !important;
+      gap: 4px !important;
+      color: #94a3b8 !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+      font-size: 0.54rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.03em !important;
+      text-transform: uppercase !important;
+      border-radius: 10px !important;
+    }
+    .dock-7 .dock-item svg {
+      width: 21px !important;
+      height: 21px !important;
+      fill: none !important;
+      stroke: currentColor !important;
+      stroke-width: 1.7 !important;
+      stroke-linecap: round !important;
+      stroke-linejoin: round !important;
+    }
+    .dock-7 .dock-item.active,
+    .dock-7 .dock-item.stealth-active {
+      color: #34d399 !important;
+      background: rgba(16, 185, 129, 0.12) !important;
+    }
+    .dock-7 .dock-item.destruct-item {
+      color: #ef4444 !important;
+    }
+    .dock-7 .dock-item.destruct-item:hover {
+      background: rgba(239, 68, 68, 0.14) !important;
+    }
+    .dock-7 .dock-item.exit-item {
+      color: #f87171 !important;
+    }
+    .dock-7 .dock-item.exit-item:hover {
+      background: rgba(248, 113, 113, 0.12) !important;
+    }
+
+    /* =====================================================================
+       نسخه ۱۰: اتمسفر تاریک سازمانی، لوگوموشن، ۴ نقش قفل‌شده و امنیت بالا (E2EE)
+       ===================================================================== */
+    /* ---- صفحه لوگوموشن (Intro Splash) ---- */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(225, 29, 72, 0.14) 0%, transparent 48%),
+        #020203;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .splash-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-logo-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .splash-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(225, 29, 72, 0.35);
+      border-top-color: #e11d48;
+      animation: splashSpin 2.2s linear infinite;
+    }
+    .splash-ring.outer {
+      inset: -10px;
+      border-color: rgba(255, 255, 255, 0.08);
+      border-bottom-color: rgba(225, 29, 72, 0.45);
+      animation: splashSpinRev 3.6s linear infinite;
+    }
+    @keyframes splashSpin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes splashSpinRev {
+      to { transform: rotate(-360deg); }
+    }
+    .splash-logo-img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 36px rgba(225, 29, 72, 0.25);
+      animation: splashPulse 2s ease-in-out infinite;
+    }
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(1); filter: brightness(0.92); }
+      50% { transform: scale(1.04); filter: brightness(1.08); }
+    }
+    .splash-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #f8fafc;
+      text-align: center;
+    }
+    .splash-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      color: #94a3b8;
+      letter-spacing: 0.12em;
+      text-align: center;
+      min-height: 1.2em;
+    }
+    .splash-progress {
+      width: 190px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .splash-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #9f1239, #e11d48, #fb7185);
+      animation: splashBar 2.1s ease-out forwards;
+    }
+    @keyframes splashBar {
+      0% { width: 0%; }
+      45% { width: 62%; }
+      100% { width: 100%; }
+    }
+
+    /* ---- کارت داستان مرموز (Lore) در صفحه ورود ---- */
+    .lore-box {
+      background: rgba(12, 14, 19, 0.92);
+      border: 1px solid rgba(225, 29, 72, 0.25);
+      border-right: 3px solid #e11d48;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.74rem;
+      line-height: 1.75;
+      color: #cbd5e1;
+      text-align: right;
+    }
+    .lore-box strong {
+      color: #fb7185;
+      font-weight: 700;
+    }
+
+    /* ---- شبکه انتخاب ۴ نقش قفل‌شده ---- */
+    .role-section-label {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      text-align: right;
+      padding-inline: 2px;
+      margin-bottom: 6px;
+    }
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .role-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: #0a0c10;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.15s;
+      text-align: right;
+    }
+    .role-card:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      background: #10131a;
+      transform: translateY(-1px);
+    }
+    .role-card.selected {
+      border-color: #e11d48;
+      background: rgba(225, 29, 72, 0.11);
+      box-shadow: 0 0 18px rgba(225, 29, 72, 0.22);
+    }
+    .role-card img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+    .role-card.selected img {
+      border-color: #fb7185;
+    }
+    .role-card-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .role-card-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .role-card-sub {
+      font-size: 0.65rem;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .role-lock-tag {
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      font-size: 0.6rem;
+      color: #64748b;
+    }
+    .role-card.selected .role-lock-tag {
+      color: #fb7185;
+    }
+
+    /* نشانگر کوچک رمزنگاری E2EE در گوشه‌ی ورود */
+    .security-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      color: #34d399;
+      opacity: 0.85;
+      margin-top: -4px;
+    }
+    .lockout-banner {
+      display: none;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      color: #fda4af;
+      font-size: 0.76rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .lockout-banner.show { display: block; }
+
+    /* غیرفعال کردن دکمه‌های تغییر عکس پروفایل (آواتار نقش‌ها قفل است) */
+    .profile-picker-row,
+    #modalChangeAvatarBtn,
+    #modalRemoveAvatarBtn {
+      display: none !important;
+    }
+    .role-locked-note {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #fb7185;
+      background: rgba(225, 29, 72, 0.08);
+      border: 1px solid rgba(225, 29, 72, 0.25);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .role-select-field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0b0e14;
+      color: #f8fafc;
+      font-family: var(--font);
+      font-size: 0.9rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .role-select-field select:focus {
+      border-color: rgba(225, 29, 72, 0.65);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
+    }
+
+    /* =====================================================================
+       نسخه ۱۳: لاگین مرحله‌به‌مرحله (Wizard) + پنجره ورود مجدد سریع با رمز اجباری
+       ===================================================================== */
+    .wizard-step {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+      animation: fadeUp 0.28s ease;
+    }
+    .wizard-step.active {
+      display: flex;
+    }
+    .wizard-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 2px;
+    }
+    .wizard-dot {
+      width: 24px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      transition: background 0.25s, width 0.25s;
+    }
+    .wizard-dot.active {
+      width: 34px;
+      background: #e11d48;
+      box-shadow: 0 0 10px rgba(225, 29, 72, 0.5);
+    }
+    .wizard-dot.done {
+      background: #10b981;
+    }
+    .wizard-nav-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .wizard-nav-row .btn-primary {
+      flex: 1;
+    }
+    .wizard-back-btn {
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0d1117;
+      color: #94a3b8;
+      font-family: var(--font);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .wizard-back-btn:hover {
+      background: #151b24;
+      color: #f8fafc;
+    }
+    .selected-role-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(225, 29, 72, 0.08);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+    }
+    .selected-role-preview img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #fb7185;
+      flex-shrink: 0;
+    }
+    .selected-role-preview-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: right;
+    }
+    .selected-role-preview-info strong {
+      font-size: 0.88rem;
+      color: #f8fafc;
+    }
+    .selected-role-preview-info span {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    /* پنجره ورود مجدد سریع (Quick Re-Entry Modal) */
+    .reentry-card {
+      text-align: center;
+      gap: 12px !important;
+    }
+    .reentry-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto;
+      border: 2px solid #e11d48;
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.3);
+    }
+    .reentry-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .reentry-sub {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: -6px;
+    }
+
+    /* =====================================================================
+       نسخه ۱۴: ویزارد ۴ پنجره‌ای کاملاً بدون اسکرول + نقش پیش‌فرض صفر + ترنزیشن لوگوموشن
+       ===================================================================== */
+    .login-wrapper {
+      height: 100dvh !important;
+      overflow: hidden !important;
+      padding: 14px !important;
+    }
+    .login-card {
+      max-height: calc(100dvh - 28px) !important;
+      overflow: hidden !important;
+      padding: 18px 14px !important;
+      gap: 10px !important;
+      justify-content: center !important;
+    }
+    .login-avatar-ring {
+      width: 90px !important;
+      height: 90px !important;
+      margin: 0 auto !important;
+    }
+    .login-card h1 {
+      font-size: 1.24rem !important;
+      margin-bottom: 0 !important;
+    }
+    .wizard-step {
+      gap: 11px !important;
+    }
+    .wizard-dots {
+      margin: 2px 0 4px !important;
+    }
+    .roles-grid {
+      gap: 8px !important;
+    }
+    .role-card {
+      padding: 8px 9px !important;
+    }
+    .role-card img {
+      width: 40px !important;
+      height: 40px !important;
+    }
+    .selected-role-preview {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+    }
+    .selected-role-preview.empty {
+      background: rgba(255, 255, 255, 0.03) !important;
+      border: 1px dashed rgba(255, 255, 255, 0.2) !important;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      min-height: 54px;
+    }
+    .selected-role-preview img {
+      width: 42px !important;
+      height: 42px !important;
+    }
+
+    /* لایه ترنزیشن لوگوموشن کوتاه بین مراحل */
+    .step-motion-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(2, 2, 3, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .step-motion-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .step-motion-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid rgba(225, 29, 72, 0.25);
+      border-top-color: #e11d48;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: splashSpin 0.8s linear infinite;
+    }
+    .step-motion-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      position: absolute;
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.35);
+    }
+    .step-motion-label {
+      font-family: var(--font);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      letter-spacing: 0.04em;
+    }
+
+    /* =====================================================================
+       نسخه ۱۵: رفع بریدگی کارت‌های نقش + حذف دراپ‌داون اضافی + حذف نوار قرمز داستان + لوگوموشن سینماتیک
+       ===================================================================== */
+    .login-card {
+      width: 100% !important;
+      max-width: 440px !important;
+      padding: 18px 16px !important;
+    }
+    .roles-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .role-card {
+      width: 100% !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+      padding: 8px 8px !important;
+      gap: 7px !important;
+      box-sizing: border-box !important;
+    }
+    .role-card img {
+      width: 38px !important;
+      height: 38px !important;
+      flex-shrink: 0 !important;
+    }
+    .role-card-info {
+      flex: 1 !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+    }
+    .role-card-name {
+      font-size: 0.76rem !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    .role-card-sub {
+      font-size: 0.62rem !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+
+    /* حذف نوار قرمز کنار کادر داستان */
+    .lore-box {
+      background: rgba(14, 17, 23, 0.85) !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.09) !important;
+      border-radius: 14px !important;
+      padding: 14px 15px !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    /* لوگوموشن سینماتیک آغازین (Cinematic Reveal + Light Sweep + Glow) */
+    .splash-screen {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(225, 29, 72, 0.16) 0%, rgba(10, 10, 16, 0.92) 45%, #020203 100%) !important;
+      overflow: hidden !important;
+    }
+    .splash-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.05) 50%, transparent 75%);
+      transform: translateX(-120%);
+      animation: cinemaSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+    @keyframes cinemaSweep {
+      0% { transform: translateX(-120%); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateX(120%); opacity: 0; }
+    }
+    .splash-logo-wrap {
+      width: 132px !important;
+      height: 132px !important;
+      animation: cinemaLogoIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+    }
+    @keyframes cinemaLogoIn {
+      0% { opacity: 0; transform: scale(0.58) rotate(-8deg); filter: blur(14px); }
+      65% { opacity: 1; transform: scale(1.04) rotate(0deg); filter: blur(0); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+    }
+    .splash-logo-img {
+      width: 106px !important;
+      height: 106px !important;
+      box-shadow: 0 0 50px rgba(225, 29, 72, 0.32), 0 0 90px rgba(0, 0, 0, 0.9) !important;
+    }
+    .splash-title {
+      font-size: 1.55rem !important;
+      letter-spacing: 0.34em !important;
+      opacity: 0;
+      animation: cinemaTitleIn 1.2s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+    }
+    @keyframes cinemaTitleIn {
+      0% { opacity: 0; letter-spacing: 0.65em; transform: translateY(10px); filter: blur(8px); }
+      100% { opacity: 1; letter-spacing: 0.24em; transform: translateY(0); filter: blur(0); }
+    }
+
+    /* =====================================================================
+       نسخه ۱۶: رفع تداخل اسپلش اسکرین + کاروسل دایره‌ای ۸ شخصیت با دکمه چپ و راست
+       ===================================================================== */
+    .splash-screen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 99999 !important;
+      background-color: #020203 !important;
+      background-image: radial-gradient(circle at 50% 45%, rgba(225, 29, 72, 0.16) 0%, #050508 50%, #020203 100%) !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 20px !important;
+    }
+    .splash-screen.hide {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    /* مخفی کردن کامل loginView تا وقتی اسپلش باز است */
+    body.splash-active #loginView {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    /* کاروسل دایره‌ای انتخاب ۸ شخصیت با دکمه‌های چپ و راست */
+    .role-carousel-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 6px 0 4px;
+    }
+    .role-carousel-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 0 4px;
+    }
+    .carousel-arrow-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 19, 28, 0.9);
+      color: #f8fafc;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s, border-color 0.18s, transform 0.12s;
+    }
+    .carousel-arrow-btn:hover {
+      background: rgba(225, 29, 72, 0.2);
+      border-color: #e11d48;
+      transform: scale(1.06);
+    }
+    .carousel-arrow-btn:active {
+      transform: scale(0.94);
+    }
+    .carousel-center-ring {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #e11d48, #3f3f46, #e11d48);
+      box-shadow: 0 0 34px rgba(225, 29, 72, 0.28), inset 0 0 14px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .carousel-center-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #0a0c10;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .carousel-center-badge {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e11d48;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.45);
+    }
+    .carousel-role-meta {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 4px;
+    }
+    .carousel-role-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .carousel-role-desc {
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+    .carousel-role-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .carousel-dots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .carousel-mini-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .carousel-mini-dot.active {
+      background: #e11d48;
+      transform: scale(1.3);
+      box-shadow: 0 0 8px rgba(225, 29, 72, 0.6);
+    }
+
+    .dock-7 .dock-item {
+      font-family: var(--font) !important;
+      font-size: 0.62rem !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+    }
+
+    /* =====================================================================
+       نسخه ۱۸: اعتبارسنجی رمز ورود مجدد + خطای «رمز عبور اشتباهه» + هدایت به گپ جدید
+       ===================================================================== */
+    .reentry-error {
+      display: none;
+      background: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(225, 29, 72, 0.5);
+      color: #fda4af;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 11px;
+      border-radius: 10px;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .reentry-error.show {
+      display: block;
+    }
   </style>
 </head>
-<body>
+<body class="splash-active">
+  <!-- =============================
+       لوگوموشن آغازین (Intro Splash)
+       ============================= -->
+  <div class="splash-screen" id="splashScreen" onclick="this.classList.add('hide');document.body.classList.remove('splash-active');" title="برای رد شدن کلیک کن">
+    <div class="splash-logo-wrap">
+      <div class="splash-ring outer"></div>
+      <div class="splash-ring"></div>
+      <img class="splash-logo-img" id="splashLogoImg" alt="RAHZAN EMPIRE" />
+    </div>
+    <div class="splash-title" dir="ltr">RAHZAN EMPIRE</div>
+    <div class="splash-sub" id="splashSub" dir="ltr">در حال آماده‌سازی...</div>
+    <div class="splash-progress"><div class="splash-progress-bar"></div></div>
+  </div>
+
+
+  <!-- ترنزیشن لوگوموشن بین مراحل -->
+  <div class="step-motion-overlay" id="stepMotionOverlay">
+    <div style="position:relative;display:flex;align-items:center;justify-content:center;">
+      <div class="step-motion-ring"></div>
+      <img class="step-motion-logo" id="stepMotionLogo" alt="RAHZAN EMPIRE" />
+    </div>
+    <div class="step-motion-label" id="stepMotionLabel">در حال انتقال...</div>
+  </div>
 
   <!-- اینپوت مخفی برای انتخاب عکس پروفایل -->
   <input type="file" id="avatarFileInput" accept="image/*" hidden />
@@ -1520,49 +3964,146 @@
        صفحه ورود به «RAHZAN EMPIRE»
        ============================= -->
   <div class="login-wrapper" id="loginView">
-    <div class="login-card neon-top-line">
+    <div class="login-card">
       <div class="login-avatar-ring" id="loginAvatarBtn" title="مشاهده لوگوی گروه">
         <img id="loginAvatarImg" alt="RAHZAN EMPIRE" />
       </div>
-      <span class="login-badge">اتاق خصوصی</span>
       <h1 id="loginTitle" dir="ltr">RAHZAN EMPIRE</h1>
-      <p>نام نمایشی، عکس پروفایل (اختیاری) و رمز مشترک گروه رو وارد کن.</p>
 
-      <!-- ورود سریع با حساب‌های قبلاً ذخیره‌شده -->
-      <div class="saved-accounts-wrap" id="savedAccountsWrap">
-        <div class="saved-accounts-label">حساب‌های ذخیره‌شده روی این مرورگر (ورود سریع)</div>
+      <div class="wizard-dots" id="wizardDots">
+        <span class="wizard-dot active" data-step="1"></span>
+        <span class="wizard-dot" data-step="2"></span>
+        <span class="wizard-dot" data-step="3"></span>
+        <span class="wizard-dot" data-step="4"></span>
+      </div>
+
+      <!-- پنجره ۱: داستان مرموز (بعد از اتمام خودکار می‌رود پنجره ۲) -->
+      <div class="wizard-step active" id="wizardStep1">
+        <div class="lore-box" id="loreBox">
+          <strong>پرونده طبقه‌بندی‌شده شماره ۴۰۴:</strong><br/>
+          <span id="loreTypeText"></span><span id="loreCursor" style="color:#e11d48;animation:splashPulse 0.8s infinite;">|</span>
+        </div>
+        <button type="button" class="btn-primary login-submit-btn" id="step1NextBtn">
+          <span>ادامه</span>
+        </button>
+      </div>
+
+      <!-- پنجره ۲: کاروسل دایره‌ای انتخاب ۸ شخصیت با دکمه‌های چپ و راست -->
+      <div class="wizard-step" id="wizardStep2">
+        <div class="role-carousel-wrap">
+          <div class="role-carousel-stage">
+            <button type="button" class="carousel-arrow-btn" id="rolePrevBtn" title="شخصیت قبلی">‹</button>
+            <div class="carousel-center-ring" id="carouselCenterRing">
+              <img id="carouselRoleImg" alt="شخصیت انتخاب‌شده" />
+              <span class="carousel-center-badge" id="carouselRoleCode">GHOST</span>
+            </div>
+            <button type="button" class="carousel-arrow-btn" id="roleNextBtn" title="شخصیت بعدی">›</button>
+          </div>
+          <div class="carousel-role-meta">
+            <div class="carousel-role-name" id="carouselRoleName">شبح (جاسوس)</div>
+            <div class="carousel-role-desc" id="carouselRoleDesc">شنود و ارسال خبر از سایه‌ها</div>
+            <div class="carousel-role-counter" id="carouselRoleCounter">1 / 8</div>
+          </div>
+          <div class="carousel-dots-row" id="carouselDotsRow"></div>
+        </div>
+
+        <select id="roleSelect" style="display:none;">
+          <option value="ghost">شبح (جاسوس)</option>
+          <option value="raven">کلاغ (مخبر)</option>
+          <option value="architect">معمار (مغز متفکر)</option>
+          <option value="enforcer">محافظ (عملیات)</option>
+          <option value="chemist">کیمیاگر (ماسک گاز)</option>
+          <option value="detective">کارآگاه (سایه‌نشین)</option>
+          <option value="phantom">شکارچی (مامور ویژه)</option>
+          <option value="wolf">گرگ (تک‌رو)</option>
+        </select>
+
+        <div class="wizard-nav-row">
+          <button type="button" class="wizard-back-btn" id="step2BackBtn">قبلی</button>
+          <button type="button" class="btn-primary login-submit-btn" id="step2NextBtn">انتخاب و ادامه</button>
+        </div>
+      </div>
+
+      <!-- پنجره ۳: فقط نام نمایشی شما -->
+      <div class="wizard-step" id="wizardStep3">
+        <div class="selected-role-preview" id="step3RoleSummary">
+          <img id="step3RoleImg" alt="نقش" />
+          <div class="selected-role-preview-info">
+            <strong id="step3RoleName"></strong>
+            <span id="step3RoleDesc"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="usernameInput">نام شما</label>
+          <div class="input-icon-wrap">
+            <input type="text" id="usernameInput" placeholder="نام نمایشی خود را وارد کن" maxlength="20" autocomplete="nickname" />
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+        </div>
+
+        <div class="wizard-nav-row">
+          <button type="button" class="wizard-back-btn" id="step3BackBtn">قبلی</button>
+          <button type="button" class="btn-primary login-submit-btn" id="step3NextBtn">مرحله بعد</button>
+        </div>
+      </div>
+
+      <!-- پنجره ۴: فقط رمز مخفی گروه و ورود -->
+      <div class="wizard-step" id="wizardStep4">
+        <div class="lockout-banner" id="lockoutBanner"></div>
+
+        <div class="field">
+          <label for="passcodeInput">رمز مخفی گروه</label>
+          <div class="input-icon-wrap pass-wrap">
+            <input type="password" id="passcodeInput" placeholder="••••••••" autocomplete="current-password" />
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+        </div>
+
+        <label class="remember-row">
+          <input type="checkbox" id="rememberCheck" checked />
+          <span>نام و نقش من را روی این مرورگر به خاطر بسپار (رمز هر بار پرسیده می‌شود)</span>
+        </label>
+
+        <div class="wizard-nav-row">
+          <button type="button" class="wizard-back-btn" id="step4BackBtn">قبلی</button>
+          <button type="button" class="btn-primary login-submit-btn" id="joinBtn">
+            <span>ورود به گروه</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- المان مخفی برای سازگاری با کد قبلی -->
+      <div class="saved-accounts-wrap" id="savedAccountsWrap" style="display:none!important;">
         <div class="saved-accounts-list" id="savedAccountsList"></div>
       </div>
 
-      <div class="field">
-        <label for="usernameInput">نام شما</label>
-        <input type="text" id="usernameInput" placeholder="نام نمایشی خود را وارد کن" maxlength="20" autocomplete="nickname" />
-      </div>
+      <button type="button" class="pwa-install-btn" id="pwaInstallBtn">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>نصب اپلیکیشن روی گوشی / دسکتاپ</span>
+      </button>
+    </div>
+  </div>
 
-      <!-- انتخابگر عکس پروفایل شخصی -->
-      <div class="profile-picker-row">
-        <div class="profile-preview-circle" id="loginProfilePreview" title="انتخاب عکس پروفایل">؟</div>
-        <div class="profile-picker-meta">
-          <span class="title">عکس پروفایل شما</span>
-          <span class="hint">مربعی برش و فشرده می‌شه</span>
+  <!-- پنجره ورود مجدد سریع (برای دفعات بعدی — با رمز اجباری!) -->
+  <div class="modal-backdrop" id="reentryModal">
+    <div class="modal-card neon-top-line reentry-card">
+      <img class="reentry-avatar" id="reentryAvatar" alt="نقش شما" />
+      <div class="reentry-title" id="reentryTitle">خوش برگشتی!</div>
+      <div class="reentry-sub" id="reentrySub">می‌خواهی با همین هویت وارد گپ قبلی شوی؟</div>
+      <div class="reentry-error" id="reentryError">رمز عبور اشتباهه! دوباره تلاش کن یا یک گپ جدید باز کن.</div>
+      <div class="field" style="text-align:right;">
+        <label for="reentryPassInput">رمز مخفی گروه را وارد کن</label>
+        <div class="input-icon-wrap pass-wrap">
+          <input type="password" id="reentryPassInput" placeholder="••••••••" autocomplete="current-password" />
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
-        <div class="profile-picker-btns">
-          <button type="button" class="btn-mini" id="loginPickAvatarBtn">انتخاب</button>
-          <button type="button" class="btn-mini danger" id="loginClearAvatarBtn" style="display: none;">حذف</button>
-        </div>
       </div>
-
-      <div class="field">
-        <label for="passcodeInput">رمز مخفی گروه</label>
-        <input type="password" id="passcodeInput" placeholder="رمز توافقی اعضا" autocomplete="current-password" />
+      <div class="wizard-nav-row">
+        <button type="button" class="wizard-back-btn" id="reentryNewBtn">گپ جدید</button>
+        <button type="button" class="btn-primary login-submit-btn" id="reentryEnterBtn">ورود به گپ</button>
       </div>
-
-      <label class="remember-row">
-        <input type="checkbox" id="rememberCheck" checked />
-        <span>حساب و تاریخچه چت‌ها را روی این مرورگر به خاطر بسپار (ورود خودکار)</span>
-      </label>
-
-      <button class="btn-primary" id="joinBtn">ورود به گروه</button>
     </div>
   </div>
 
@@ -1570,31 +4111,29 @@
        رابط کاربری اصلی چت
        ============================= -->
   <div class="app-shell neon-top-line" id="chatView">
-    <header class="chat-header">
-      <div class="header-left">
-        <button class="group-avatar-btn" id="headerAvatarBtn" title="بزرگ‌نمایی لوگوی گروه">
-          <img id="headerAvatarImg" alt="RAHZAN EMPIRE" />
-        </button>
-        <div class="group-meta">
-          <h2 id="groupTitle" dir="ltr">RAHZAN EMPIRE</h2>
-          <div class="sub">
-            <span class="status-dot" id="statusDot"></span>
-            <span id="statusText">متصل</span>
+    <header class="enc-header">
+      <div class="enc-main-row">
+        <div class="header-identity">
+          <button type="button" class="header-back-btn" id="headerBackBtn" title="تنظیمات پروفایل">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <div class="header-avatar-wrap">
+            <button class="group-avatar-btn" id="headerAvatarBtn" title="پروفایل من" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.95rem;color:#f8fafc;overflow:hidden;">
+              <img id="headerAvatarImg" alt="پروفایل من" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+              <span id="headerAvatarFallback">؟</span>
+            </button>
+            <span class="avatar-code-pill" id="avatarCodePill" dir="ltr" style="display:none;"></span>
           </div>
+          <h2 class="enc-title" id="groupTitle" dir="auto" style="letter-spacing:0!important;">کاربر</h2>
+          <button class="my-profile-btn" id="myProfileBtn" title="پروفایل من" style="display:none;">؟</button>
         </div>
-      </div>
 
-      <div class="header-actions">
-        <button class="icon-btn voice-btn" id="voiceBtn" title="شروع / پیوستن به چت صوتی زنده">
-          <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
-        </button>
-        <button class="my-profile-btn" id="myProfileBtn" title="تنظیمات عکس پروفایل من">؟</button>
-        <button class="icon-btn" id="themeBtn" title="تغییر تم تاریک / روشن">
-          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
-        </button>
-        <button class="icon-btn" id="logoutBtn" title="خروج موقت / تغییر حساب (چت‌ها حفظ می‌شن)">
-          <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
-        </button>
+        <div class="secure-link-badge" id="connBadge" title="در حال اتصال...">
+          <span id="statusDot" style="display:none;"></span>
+          <span id="statusText" style="display:none;"></span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <span class="lbl" id="connBadgeLabel">SECURE LINK</span>
+        </div>
       </div>
     </header>
 
@@ -1614,6 +4153,21 @@
       </div>
     </div>
     <div id="voiceAudioContainer" style="display:none;"></div>
+
+    <!-- پنل تماس تصویری زنده -->
+    <div class="video-overlay" id="videoOverlay">
+      <div class="voice-bar-info" style="justify-content: space-between; width: 100%;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="voice-live-dot"></span>
+          <span class="voice-bar-text" id="videoBarText">تماس تصویری رمزگذاری‌شده</span>
+        </div>
+        <div class="voice-bar-actions">
+          <button type="button" class="voice-action-btn" id="videoCamToggleBtn">دوربین روشن</button>
+          <button type="button" class="voice-action-btn danger" id="videoLeaveBtn">قطع تماس</button>
+        </div>
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+    </div>
 
     <main class="messages-viewport" id="messagesEl"></main>
 
@@ -1645,28 +4199,68 @@
     <!-- پنل ایموجی سریع -->
     <div class="emoji-popover" id="emojiPopover"></div>
 
-    <!-- نوار ارسال پیام -->
-    <footer class="composer-wrap">
-      <input type="file" id="fileInput" accept="image/*" hidden />
+    <!-- نوار مخفی نگهداری مقدار خودتخریب -->
+    <select id="ttlSelect" style="display:none;">
+      <option value="0">0</option>
+      <option value="15">15</option>
+      <option value="60">60</option>
+      <option value="300">300</option>
+    </select>
 
-      <div class="composer-input-box">
-        <button class="icon-btn" id="emojiBtn" title="ایموجی">
-          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+    <footer class="enc-composer">
+      <input type="file" id="fileInput" accept="image/*" hidden />
+      <button type="button" id="emojiBtn" style="display:none;"></button>
+      <button type="button" id="gifUrlBtn" style="display:none;"></button>
+
+      <div class="composer-pill-shell">
+        <button type="button" class="pill-send-btn" id="sendBtn" title="ارسال">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/><rect x="14" y="15.5" width="7" height="5.5" rx="1.2" fill="#991b1b" stroke="currentColor" stroke-width="1.5"/><path d="M15.8 15.5V14a1.7 1.7 0 0 1 3.4 0v1.5" stroke-width="1.5"/></svg>
         </button>
 
-        <textarea id="msgInput" rows="1" placeholder="پیام بنویس..."></textarea>
+        <div class="pill-input-inner">
+          <textarea id="msgInput" rows="1" placeholder="Message..."></textarea>
+        </div>
 
-        <button class="icon-btn" id="gifUrlBtn" title="ارسال گیف با لینک مستقیم" style="font-size: 0.7rem; font-weight: 700;">GIF</button>
+        <button type="button" class="pill-icon-btn" id="voiceBtn" title="ویس چت زنده">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+        </button>
 
-        <button class="icon-btn" id="attachBtn" title="ارسال عکس یا فایل گیف">
-          <svg viewBox="0 0 24 24"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 0 0 5 0V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></svg>
+        <button type="button" class="pill-icon-btn" id="attachBtn" title="ارسال عکس یا فایل">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
         </button>
       </div>
-
-      <button class="send-fab" id="sendBtn" title="ارسال پیام">
-        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-      </button>
     </footer>
+
+    <nav class="bottom-dock dock-7">
+      <button type="button" class="dock-item" id="dockCallBtn" title="تماس صوتی">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>تماس</span>
+      </button>
+      <button type="button" class="dock-item" id="videoBtn" title="تماس تصویری">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><polygon points="22 8 16 12 22 16 22 8"/><circle cx="9" cy="12" r="2.2"/><line x1="9" y1="8.5" x2="9" y2="9.8"/><line x1="9" y1="14.2" x2="9" y2="15.5"/><line x1="5.5" y1="12" x2="6.8" y2="12"/><line x1="11.2" y1="12" x2="12.5" y2="12"/></svg>
+        <span>تصویری</span>
+      </button>
+      <button type="button" class="dock-item" id="pollBtn" title="نظرسنجی">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M8.5 10l1.2 1.2L11.5 9.4"/><line x1="13.5" y1="10.5" x2="16" y2="10.5"/><path d="M8.5 15l1.2 1.2L11.5 14.4"/><line x1="13.5" y1="15.5" x2="16" y2="15.5"/></svg>
+        <span>نظرسنجی</span>
+      </button>
+      <button type="button" class="dock-item" id="stealthBtn" title="مات کردن پیام‌ها">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+        <span>مخفی</span>
+      </button>
+      <button type="button" class="dock-item" id="purgeBtn" title="پاکسازی تاریخچه روی دستگاه من">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="6" rx="1.5"/><line x1="7" y1="15" x2="7" y2="21"/><line x1="10.3" y1="15" x2="10.3" y2="19.5"/><line x1="13.7" y1="15" x2="13.7" y2="21"/><line x1="17" y1="15" x2="17" y2="19.5"/></svg>
+        <span>پاکسازی</span>
+      </button>
+      <button type="button" class="dock-item destruct-item" id="panicBtn" title="حذف پیام‌های من و خروج اضطراری">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="14" r="7"/><polyline points="11 11 11 14 13.5 15.5"/><path d="M14.5 7.8l1.8-1.8"/><path d="M18.5 3.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="currentColor" stroke="none"/></svg>
+        <span>تخریب</span>
+      </button>
+      <button type="button" class="dock-item exit-item" id="logoutBtn" title="خروج موقت">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>خروج</span>
+      </button>
+    </nav>
   </div>
 
   <!-- مودال پروفایل من -->
@@ -1675,7 +4269,8 @@
       <h3>پروفایل من</h3>
       <div class="profile-modal-avatar" id="profileModalAvatar" title="تغییر عکس پروفایل">؟</div>
       <div class="profile-modal-name" id="profileModalName">کاربر</div>
-      <div class="profile-modal-sub">عکس و نام شما روی این مرورگر ذخیره می‌شه و با خروج، چت‌ها پاک نمی‌شن.</div>
+      <div class="profile-modal-sub">هویت و تصویر پروفایل شما متصل به نقش سازمانی است و قابل تغییر نیست.</div>
+      <div class="role-locked-note" id="modalRoleInfo">نقش فعال: نامشخص</div>
       <div class="profile-modal-stats" id="profileModalStats">پیام‌های ذخیره‌شده: ۰</div>
       <div class="profile-modal-btns">
         <button type="button" class="btn-primary" id="modalChangeAvatarBtn" style="padding: 9px 18px; font-size: 0.85rem;">تغییر عکس</button>
@@ -1687,12 +4282,33 @@
     </div>
   </div>
 
+  <!-- مودال ایجاد نظرسنجی -->
+  <div class="modal-backdrop" id="pollModal">
+    <div class="modal-card neon-top-line">
+      <h3>ایجاد نظرسنجی محرمانه</h3>
+      <div class="field">
+        <label for="pollQuestionInput">سوال نظرسنجی</label>
+        <input type="text" id="pollQuestionInput" placeholder="سوال نظرسنجی را وارد کنید..." maxlength="120" />
+      </div>
+      <div class="poll-opt-inputs">
+        <div class="field"><input type="text" class="poll-opt-field" placeholder="گزینه ۱" maxlength="60" /></div>
+        <div class="field"><input type="text" class="poll-opt-field" placeholder="گزینه ۲" maxlength="60" /></div>
+        <div class="field"><input type="text" class="poll-opt-field" placeholder="گزینه ۳ (اختیاری)" maxlength="60" /></div>
+        <div class="field"><input type="text" class="poll-opt-field" placeholder="گزینه ۴ (اختیاری)" maxlength="60" /></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="closePollModal">لغو</button>
+        <button class="btn-primary" id="confirmPollBtn" style="padding: 9px 18px;">انتشار نظرسنجی</button>
+      </div>
+    </div>
+  </div>
+
   <!-- مودال لینک گیف -->
   <div class="modal-backdrop" id="gifModal">
     <div class="modal-card neon-top-line">
       <h3>ارسال گیف با لینک مستقیم</h3>
       <div class="field">
-        <input type="text" id="gifUrlInput" placeholder="https://media.giphy.com/media/.../giphy.gif" dir="ltr" />
+        <input type="text" id="gifUrlInput" placeholder="https://..." dir="ltr" />
       </div>
       <div class="modal-actions">
         <button class="btn-ghost" id="closeGifModal">لغو</button>
@@ -1766,6 +4382,8 @@
     let fbRemove = null;
     let fbOnDisconnect = null;
     let fbOnChildAdded = null;
+    let fbOnChildRemoved = null;
+    let fbOnChildChanged = null;
     let fbOnValue = null;
     let isEntering = false;
     let draftAvatarPicked = false;
@@ -1811,12 +4429,371 @@
     const voiceLeaveBtn = $("voiceLeaveBtn");
     const voiceAudioContainer = $("voiceAudioContainer");
 
+
+    // =====================================================================
+    // ۰. نقش‌های ۴گانه ثابت سازمان + رمزنگاری واقعی AES-GCM-256 (E2EE)
+    // =====================================================================
+    const ORG_ROLES = [
+      {
+        id: "ghost",
+        name: "شبح (جاسوس)",
+        code: "GHOST",
+        desc: "شنود و ارسال خبر از سایه‌ها",
+        avatar: "data:image/webp;base64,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"
+      },
+      {
+        id: "raven",
+        name: "کلاغ (مخبر)",
+        code: "RAVEN",
+        desc: "پیک سریع و حامل شایعات سری",
+        avatar: "data:image/webp;base64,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"
+      },
+      {
+        id: "architect",
+        name: "معمار (مغز متفکر)",
+        code: "ARCH",
+        desc: "طراح نقشه‌های مشکوک و پلن B",
+        avatar: "data:image/webp;base64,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"
+      },
+      {
+        id: "enforcer",
+        name: "محافظ (عملیات)",
+        code: "OPS-01",
+        desc: "مجری دکمه اضطراری و پاکسازی",
+        avatar: "data:image/webp;base64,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"
+      },
+      {
+        id: "chemist",
+        name: "کیمیاگر (ماسک گاز)",
+        code: "TOXIC",
+        desc: "متخصص دود، مه و ناپدید شدن سریع",
+        avatar: "data:image/webp;base64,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"
+      },
+      {
+        id: "detective",
+        name: "کارآگاه (سایه‌نشین)",
+        code: "NOIR",
+        desc: "کاشف رازهای گروه و لو رفتن‌ها",
+        avatar: "data:image/webp;base64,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"
+      },
+      {
+        id: "phantom",
+        name: "شکارچی (مامور ویژه)",
+        code: "VIPER",
+        desc: "عملیات شبانه و ردگیری بی‌سر‌و‌صدا",
+        avatar: "data:image/webp;base64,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"
+      },
+      {
+        id: "wolf",
+        name: "گرگ (تک‌رو)",
+        code: "WOLF",
+        desc: "نگهبان سکوت و وفادار به حلقه",
+        avatar: "data:image/webp;base64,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"
+      }
+    ];
+
+    let selectedRole = ORG_ROLES[0];
+    let currentRoleIdx = 0;
+    let roomCryptoKey = null;
+
+    // اشتقاق کلید رمزنگاری AES-GCM-256 از رمز مشترک گروه (PBKDF2)
+    async function deriveRoomKey(passcode, saltHex) {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(passcode + "::RAHZAN_EMPIRE_E2EE_V1"),
+        { name: "PBKDF2" },
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: enc.encode(saltHex),
+          iterations: 100000,
+          hash: "SHA-256"
+        },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function e2eeEncryptText(plainText) {
+      if (!roomCryptoKey || !plainText) return plainText;
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const encoded = new TextEncoder().encode(plainText);
+      const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, roomCryptoKey, encoded);
+      const combined = new Uint8Array(iv.length + cipher.byteLength);
+      combined.set(iv, 0);
+      combined.set(new Uint8Array(cipher), iv.length);
+      let bin = "";
+      for (let i = 0; i < combined.length; i++) bin += String.fromCharCode(combined[i]);
+      return "ENC1:" + btoa(bin);
+    }
+
+    async function e2eeDecryptText(maybeCipher) {
+      if (!roomCryptoKey || typeof maybeCipher !== "string" || !maybeCipher.startsWith("ENC1:")) {
+        return maybeCipher;
+      }
+      try {
+        const bin = atob(maybeCipher.slice(5));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const iv = bytes.slice(0, 12);
+        const data = bytes.slice(12);
+        const dec = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, roomCryptoKey, data);
+        return new TextDecoder().decode(dec);
+      } catch (_) {
+        return "🔒 [پیام رمزگذاری‌شده — کلید نامعتبر]";
+      }
+    }
+
+    // محافظت در برابر تلاش‌های مکرر اشتباه (Brute-Force Lockout)
+    const LOCK_KEY = "rahzan_empire_lockout";
+    function checkLockout() {
+      try {
+        const raw = localStorage.getItem(LOCK_KEY);
+        if (!raw) return 0;
+        const st = JSON.parse(raw);
+        if (st.until && Date.now() < st.until) {
+          return Math.ceil((st.until - Date.now()) / 1000);
+        }
+      } catch (_) {}
+      return 0;
+    }
+    function recordAuthFail() {
+      try {
+        const st = JSON.parse(localStorage.getItem(LOCK_KEY) || '{"fails":0,"until":0}');
+        st.fails = (st.fails || 0) + 1;
+        if (st.fails >= 5) {
+          st.until = Date.now() + 60 * 1000;
+          st.fails = 0;
+        }
+        localStorage.setItem(LOCK_KEY, JSON.stringify(st));
+      } catch (_) {}
+    }
+    function clearAuthFails() {
+      try { localStorage.removeItem(LOCK_KEY); } catch (_) {}
+    }
+
+    // اجرای لوگوموشن آغازین (Splash)
+    const splashLogo = document.getElementById("splashLogoImg");
+    if (splashLogo) splashLogo.src = GROUP_AVATAR_DATA_URI;
+    const splashSub = document.getElementById("splashSub");
+    const splashWords = ["راهزان", "امپایر", "•", "ورود", "به", "اتاق", "سایه‌ها..."];
+    let sIdx = 0;
+    if (splashSub) splashSub.textContent = "";
+    const sTimer = setInterval(() => {
+      if (splashSub && sIdx < splashWords.length) {
+        splashSub.textContent += (sIdx > 0 ? " " : "") + splashWords[sIdx];
+        sIdx++;
+      } else {
+        clearInterval(sTimer);
+      }
+    }, 260);
+    setTimeout(() => {
+      const sp = document.getElementById("splashScreen");
+      if (sp) sp.classList.add("hide"); document.body.classList.remove("splash-active");
+      startLoreTypewriter();
+    }, 2400);
+
+    // انیمیشن نمایش کلمه به کلمه داستان «راهزان امپایر» در صفحه ورود
+    const LORE_WORDS = "بعد از اینکه حلقه قبلی در سکوتِ شب از بین رفت و دیگر هیچ اثری از اعضا باقی نماند، «راهزان امپایر» از دل سایه‌ها دوباره متولد شد. اینجا هیچ اسمی واقعی نیست، هیچ پیامی ردپایی ندارد و هیچ‌کس به کسی اعتماد نمی‌کند. تنها قانون این اتاق این است: اگر چشم غریبه‌ای به صفحه افتاد، فقط یک ثانیه تا محو کردن همه‌چیز فرصت داری.".split(" ");
+    let loreStarted = false;
+    function startLoreTypewriter() {
+      if (loreStarted) return;
+      loreStarted = true;
+      const target = document.getElementById("loreTypeText");
+      const cursor = document.getElementById("loreCursor");
+      if (!target) return;
+      let wIdx = 0;
+      const wTimer = setInterval(() => {
+        if (wIdx < LORE_WORDS.length) {
+          target.textContent += (wIdx > 0 ? " " : "") + LORE_WORDS[wIdx];
+          wIdx++;
+        } else {
+          clearInterval(wTimer);
+          if (cursor) cursor.style.display = "none";
+          setTimeout(() => { if (currentWizardStep === 1) goToWizardStep(2); }, 900);
+        }
+      }, 115);
+    }
+
+
+    // =====================================================================
+    // مدیریت ویزارد ۴ پنجره‌ای کاملاً بدون اسکرول + ترنزیشن لوگوموشن بین مراحل
+    let currentWizardStep = 1;
+    const STEP_LABELS = {
+      1: "پرونده ۴۰۴...",
+      2: "انتخاب نقش...",
+      3: "تنظیم هویت...",
+      4: "تأیید رمز مخفی..."
+    };
+
+    function playStepMotion(targetStep, cb) {
+      const ov = document.getElementById("stepMotionOverlay");
+      const lg = document.getElementById("stepMotionLogo");
+      const lb = document.getElementById("stepMotionLabel");
+      if (lg) lg.src = (selectedRole && selectedRole.avatar) ? selectedRole.avatar : GROUP_AVATAR_DATA_URI;
+      if (lb) lb.textContent = STEP_LABELS[targetStep] || "در حال انتقال...";
+      if (!ov) { cb(); return; }
+      ov.classList.add("show");
+      setTimeout(() => {
+        cb();
+        setTimeout(() => ov.classList.remove("show"), 180);
+      }, 420);
+    }
+
+    function goToWizardStep(step, withMotion = true) {
+      const apply = () => {
+        currentWizardStep = step;
+        [1, 2, 3, 4].forEach((n) => {
+          const el = document.getElementById(`wizardStep${n}`);
+          if (el) el.classList.toggle("active", n === step);
+        });
+        document.querySelectorAll(".wizard-dot").forEach((dot) => {
+          const s = parseInt(dot.dataset.step, 10);
+          dot.classList.toggle("active", s === step);
+          dot.classList.toggle("done", s < step);
+        });
+        if (step === 2) {
+          updateSelectedRolePreview();
+        } else if (step === 3) {
+          const s3Img = document.getElementById("step3RoleImg");
+          const s3Nm = document.getElementById("step3RoleName");
+          const s3Ds = document.getElementById("step3RoleDesc");
+          if (selectedRole) {
+            if (s3Img) s3Img.src = selectedRole.avatar;
+            if (s3Nm) s3Nm.textContent = `${selectedRole.name} (${selectedRole.code})`;
+            if (s3Ds) s3Ds.textContent = selectedRole.desc;
+          }
+          setTimeout(() => $("usernameInput")?.focus(), 120);
+        } else if (step === 4) {
+          setTimeout(() => $("passcodeInput")?.focus(), 120);
+        }
+      };
+
+      if (withMotion && step !== currentWizardStep) playStepMotion(step, apply);
+      else apply();
+    }
+
+    function updateSelectedRolePreview() {
+      const wrap = document.getElementById("selectedRolePreview");
+      const img = document.getElementById("selectedRoleImg");
+      const infoWrap = document.getElementById("selectedRoleInfoWrap");
+      const ph = document.getElementById("selectedRolePlaceholder");
+      const nm = document.getElementById("selectedRoleName");
+      const ds = document.getElementById("selectedRoleDesc");
+      if (!wrap) return;
+
+      if (selectedRole) {
+        wrap.classList.remove("empty");
+        if (img) { img.src = selectedRole.avatar; img.style.display = "block"; }
+        if (infoWrap) infoWrap.style.display = "flex";
+        if (ph) ph.style.display = "none";
+        if (nm) nm.textContent = `${selectedRole.name} (${selectedRole.code})`;
+        if (ds) ds.textContent = selectedRole.desc;
+      } else {
+        wrap.classList.add("empty");
+        if (img) img.style.display = "none";
+        if (infoWrap) infoWrap.style.display = "none";
+        if (ph) ph.style.display = "inline";
+      }
+    }
+
+    $("step1NextBtn")?.addEventListener("click", () => goToWizardStep(2, true));
+    $("step2BackBtn")?.addEventListener("click", () => goToWizardStep(1, true));
+    $("step2NextBtn")?.addEventListener("click", () => {
+      if (!selectedRole) {
+        showToast("لطفاً اول یک نقش انتخاب کن");
+        return;
+      }
+      goToWizardStep(3, true);
+    });
+    $("step3BackBtn")?.addEventListener("click", () => goToWizardStep(2, true));
+    $("step3NextBtn")?.addEventListener("click", () => {
+      const u = normalizeName($("usernameInput")?.value || "");
+      if (!u) {
+        showToast("لطفاً نام نمایشی خودت را وارد کن");
+        $("usernameInput")?.focus();
+        return;
+      }
+      goToWizardStep(4, true);
+    });
+    $("step4BackBtn")?.addEventListener("click", () => goToWizardStep(3, true));
+    $("usernameInput")?.addEventListener("keydown", (e) => { if (e.key === "Enter") $("step3NextBtn")?.click(); });
+
+    // کاروسل دایره‌ای ۸ شخصیت با دکمه‌های چپ و راست
+    function renderRoleCards() {
+      if (!ORG_ROLES.length) return;
+      selectedRole = ORG_ROLES[currentRoleIdx] || ORG_ROLES[0];
+      currentUserAvatar = selectedRole.avatar;
+
+      const cImg = document.getElementById("carouselRoleImg");
+      const cCode = document.getElementById("carouselRoleCode");
+      const cName = document.getElementById("carouselRoleName");
+      const cDesc = document.getElementById("carouselRoleDesc");
+      const cCount = document.getElementById("carouselRoleCounter");
+      const rSel = document.getElementById("roleSelect");
+      const dotsRow = document.getElementById("carouselDotsRow");
+
+      if (cImg) {
+        cImg.style.opacity = "0.25";
+        cImg.style.transform = "scale(0.92)";
+        setTimeout(() => {
+          cImg.src = selectedRole.avatar;
+          cImg.style.opacity = "1";
+          cImg.style.transform = "scale(1)";
+        }, 90);
+      }
+      if (cCode) cCode.textContent = selectedRole.code;
+      if (cName) cName.textContent = selectedRole.name;
+      if (cDesc) cDesc.textContent = selectedRole.desc;
+      if (cCount) cCount.textContent = `${currentRoleIdx + 1} / ${ORG_ROLES.length}`;
+      if (rSel) rSel.value = selectedRole.id;
+
+      if (dotsRow) {
+        dotsRow.replaceChildren();
+        ORG_ROLES.forEach((r, idx) => {
+          const d = document.createElement("span");
+          d.className = `carousel-mini-dot${idx === currentRoleIdx ? " active" : ""}`;
+          d.onclick = () => {
+            currentRoleIdx = idx;
+            renderRoleCards();
+            syncMyAvatarUI();
+          };
+          dotsRow.appendChild(d);
+        });
+      }
+
+      const prevBtn = document.getElementById("rolePrevBtn");
+      const nextBtn = document.getElementById("roleNextBtn");
+      if (prevBtn && !prevBtn.dataset.wired) {
+        prevBtn.dataset.wired = "1";
+        prevBtn.addEventListener("click", () => {
+          currentRoleIdx = (currentRoleIdx - 1 + ORG_ROLES.length) % ORG_ROLES.length;
+          renderRoleCards();
+          syncMyAvatarUI();
+        });
+      }
+      if (nextBtn && !nextBtn.dataset.wired) {
+        nextBtn.dataset.wired = "1";
+        nextBtn.addEventListener("click", () => {
+          currentRoleIdx = (currentRoleIdx + 1) % ORG_ROLES.length;
+          renderRoleCards();
+          syncMyAvatarUI();
+        });
+      }
+    }
+
     // اعمال نام و لوگوی جدید گروه
     document.title = GROUP_NAME;
     $("loginTitle").textContent = GROUP_NAME;
-    $("groupTitle").textContent = GROUP_NAME;
+    // عنوان هدر داخل گروه به نام خود کاربر تغییر داده می‌شود
     $("loginAvatarImg").src = GROUP_AVATAR_DATA_URI;
-    $("headerAvatarImg").src = GROUP_AVATAR_DATA_URI;
+    // هدر اکنون عکس پروفایل خود کاربر را نمایش می‌دهد
     $("faviconLink").href = GROUP_AVATAR_DATA_URI;
 
     // =====================================================================
@@ -2133,7 +5110,7 @@
     }
 
     $("loginAvatarBtn").addEventListener("click", () => openLightbox(GROUP_AVATAR_DATA_URI, GROUP_NAME));
-    $("headerAvatarBtn").addEventListener("click", () => openLightbox(GROUP_AVATAR_DATA_URI, GROUP_NAME));
+    $("headerAvatarBtn").addEventListener("click", () => { syncMyAvatarUI(); profileModal.classList.add("open"); });
 
     let toastTimer = null;
     function showToast(msg) {
@@ -2213,13 +5190,28 @@
 
     function syncMyAvatarUI() {
       const previewName = currentUser || normalizeName(usernameInput.value) || "؟";
-      fillAvatarEl(loginProfilePreview, previewName, currentUserAvatar);
-      loginClearAvatarBtn.style.display = currentUserAvatar ? "inline-flex" : "none";
+      if (loginProfilePreview) fillAvatarEl(loginProfilePreview, previewName, currentUserAvatar);
+      if (loginClearAvatarBtn) loginClearAvatarBtn.style.display = currentUserAvatar ? "inline-flex" : "none";
 
       if (currentUser) {
         fillAvatarEl(myProfileBtn, currentUser, currentUserAvatar);
         fillAvatarEl(profileModalAvatar, currentUser, currentUserAvatar);
+        const hImg = $("headerAvatarImg");
+        const hFb = $("headerAvatarFallback");
+        if (hImg && hFb) {
+          if (isSafeImageSrc(currentUserAvatar)) {
+            hImg.src = currentUserAvatar;
+            hImg.style.display = "block";
+            hFb.style.display = "none";
+          } else {
+            hImg.style.display = "none";
+            hFb.style.display = "inline";
+            hFb.textContent = (currentUser || "؟").trim().charAt(0) || "؟";
+          }
+        }
         profileModalName.textContent = currentUser;
+        const gTitle = $("groupTitle");
+        if (gTitle) gTitle.textContent = currentUser;
         modalRemoveAvatarBtn.style.display = currentUserAvatar ? "inline-flex" : "none";
         profileModalStats.textContent = `پیام‌های ذخیره‌شده در این گروه: ${cachedMessagesCount.toLocaleString("fa-IR")}`;
       }
@@ -2259,6 +5251,8 @@
     }
 
     async function saveMyProfileAvatar(avatarDataUrl, broadcastClear = false) {
+      showToast("آواتار نقش‌ها ثابت است و قابل تغییر نیست");
+      return;
       currentUserAvatar = avatarDataUrl || "";
       const draftKey = currentUserKey || (normalizeName(usernameInput.value) ? userKeySync(usernameInput.value) : "");
 
@@ -2295,9 +5289,9 @@
       document.documentElement.setAttribute("data-theme", theme);
       localStorage.setItem(LS_KEYS.THEME, theme);
     }
-    applyTheme(localStorage.getItem(LS_KEYS.THEME) || "dark");
+    applyTheme("dark");
 
-    $("themeBtn").addEventListener("click", () => {
+    if ($("themeBtn")) $("themeBtn").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(next);
     });
@@ -2308,7 +5302,7 @@
     async function connectFirebase(roomHash) {
       const [
         { initializeApp },
-        { getDatabase, ref, push, set, remove, onDisconnect, onChildAdded, onValue, query, limitToLast }
+        { getDatabase, ref, push, set, remove, onDisconnect, onChildAdded, onChildRemoved, onChildChanged, onValue, query, limitToLast }
       ] = await Promise.all([
         import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
         import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")
@@ -2322,6 +5316,8 @@
       fbRemove = remove;
       fbOnDisconnect = onDisconnect;
       fbOnChildAdded = onChildAdded;
+      fbOnChildRemoved = onChildRemoved;
+      fbOnChildChanged = onChildChanged;
       fbOnValue = onValue;
 
       // نمایش وضعیت زنده اتصال
@@ -2329,10 +5325,14 @@
         const connected = Boolean(snap.val());
         if (connected) {
           $("statusDot").classList.remove("offline");
-          $("statusText").textContent = `${currentUser} • زنده (Firebase)`;
+          $("connBadge")?.classList.remove("offline");
+          $("connBadge")?.setAttribute("title", "آنلاین");
+          $("statusText").textContent = "آنلاین";
         } else {
           $("statusDot").classList.add("offline");
-          $("statusText").textContent = `${currentUser} • آفلاین (نمایش آرشیو ذخیره‌شده)`;
+          $("connBadge")?.classList.add("offline");
+          $("connBadge")?.setAttribute("title", "آفلاین");
+          $("statusText").textContent = "آفلاین";
         }
       });
 
@@ -2358,15 +5358,36 @@
       // ۲. گوش دادن به ۵۰۰ پیام آخر اتاق و ادغام بی‌وقفه با آرشیو IndexedDB
       fbRoomMessagesRef = ref(fbDb, `rooms/${roomHash}/messages`);
       const recentQuery = query(fbRoomMessagesRef, limitToLast(500));
-      onChildAdded(recentQuery, (snapshot) => {
+      onChildAdded(recentQuery, async (snapshot) => {
         const val = snapshot.val();
         if (val) {
           const msgObj = { id: snapshot.key, ...val };
+          if (msgObj.text && typeof msgObj.text === "string" && msgObj.text.startsWith("ENC1:")) {
+            msgObj.text = await e2eeDecryptText(msgObj.text);
+          }
+          if (msgObj.expiresAt && Date.now() > msgObj.expiresAt) {
+            remove(ref(fbDb, `rooms/${roomHash}/messages/${snapshot.key}`)).catch(() => {});
+            return;
+          }
           const isNew = renderMessage(msgObj);
           if (isNew) {
             dbPutMessage(roomHash, msgObj);
             syncMyAvatarUI();
           }
+        }
+      });
+
+      // حذف زنده پیام از صفحه وقتی کسی پیامی را پاک می‌کند
+      onChildRemoved(fbRoomMessagesRef, (snapshot) => {
+        const el = document.getElementById(`msg_row_${snapshot.key}`);
+        if (el) el.remove();
+      });
+
+      // به‌روزرسانی زنده نظرسنجی‌ها پس از رای دادن اعضا
+      onChildChanged(fbRoomMessagesRef, (snapshot) => {
+        const val = snapshot.val();
+        if (val && val.poll) {
+          updatePollDOM(snapshot.key, val.poll);
         }
       });
 
@@ -2712,7 +5733,45 @@
         currentUser = name;
         currentPasscode = pass;
         currentUserKey = userKeySync(name);
+        const lockRem = checkLockout();
+        if (lockRem > 0) {
+          const lb = $("lockoutBanner");
+          if (lb) {
+            lb.textContent = `تلاش‌های مکرر شناسایی شد. لطفاً ${lockRem} ثانیه صبر کنید.`;
+            lb.classList.add("show");
+          }
+          showToast(`سیستم قفل است (${lockRem}ث)`);
+          isEntering = false;
+          return;
+        }
+        $("lockoutBanner")?.classList.remove("show");
+        if (pass.length < 4) {
+          recordAuthFail();
+          showToast("رمز مخفی باید حداقل ۴ کاراکتر باشد");
+          isEntering = false;
+          return;
+        }
+        clearAuthFails();
+
         currentRoomHash = await sha256Hex(pass, 32);
+        try {
+          roomCryptoKey = await deriveRoomKey(pass, currentRoomHash);
+        } catch (err) {
+          console.error("E2EE key error:", err);
+        }
+        // قفل کردن آواتار روی نقش انتخاب‌شده
+        const rSelVal = $("roleSelect")?.value;
+        if (rSelVal) {
+          selectedRole = ORG_ROLES.find(r => r.id === rSelVal) || selectedRole || ORG_ROLES[0];
+        }
+        currentUserAvatar = selectedRole ? selectedRole.avatar : ORG_ROLES[0].avatar;
+        const pillEl = $("avatarCodePill");
+        if (pillEl && selectedRole) {
+          pillEl.textContent = selectedRole.code;
+          pillEl.style.display = "inline-block";
+        }
+        const mRole = $("modalRoleInfo");
+        if (mRole && selectedRole) mRole.textContent = `نقش فعال: ${selectedRole.name} (${selectedRole.code})`;
 
         // بازیابی پروفایل‌های ذخیره‌شده همین اتاق از IndexedDB
         const savedProfiles = await dbLoadProfiles(currentRoomHash);
@@ -2739,12 +5798,13 @@
         // ذخیره نشست و میانبر حساب در localStorage
         const shouldRemember = forceRemember !== null ? forceRemember : rememberCheck.checked;
         if (shouldRemember) {
+          const roomVerifier = await sha256Hex(currentPasscode + "::VERIFY::" + currentRoomHash, 64);
           writeLSJson(LS_KEYS.SESSION, {
             name: currentUser,
-            pass: currentPasscode,
+            roleId: selectedRole ? selectedRole.id : "ghost",
             userKey: currentUserKey,
             roomHash: currentRoomHash,
-            autoLogin: true,
+            roomVerifier,
             lastLoginAt: Date.now()
           });
           upsertSavedAccount({
@@ -2759,6 +5819,7 @@
         }
 
         // نمایش صفحه چت
+        $("reentryModal")?.classList.remove("open");
         loginView.style.display = "none";
         chatView.style.display = "flex";
         syncMyAvatarUI();
@@ -2769,7 +5830,7 @@
 
         if (cachedMsgs.length > 0) {
           const frag = document.createDocumentFragment();
-          cachedMsgs.forEach((m) => renderMessage(m, { target: frag, skipScroll: true, noAnim: true }));
+          for (const m of cachedMsgs) { if (m.text && typeof m.text === "string" && m.text.startsWith("ENC1:")) { try { m.text = await e2eeDecryptText(m.text); } catch (_) {} } renderMessage(m, { target: frag, skipScroll: true, noAnim: true }); }
           messagesEl.appendChild(frag);
           messagesEl.scrollTop = messagesEl.scrollHeight;
         }
@@ -2830,6 +5891,7 @@
 
       const row = document.createElement("div");
       row.className = `msg-row ${isMine ? "outgoing" : "incoming"}${opts.noAnim ? " no-anim" : ""}`;
+      if (data.id) row.id = `msg_row_${data.id}`;
 
       // آواتار دایره‌ای با پشتیبانی از عکس پروفایل زنده
       const avatar = document.createElement("div");
@@ -2878,6 +5940,16 @@
       });
       actions.appendChild(replyBtn);
 
+      if (data.id) {
+        const delBtn = document.createElement("button");
+        delBtn.className = "action-chip delete-chip";
+        delBtn.type = "button";
+        delBtn.textContent = "حذف";
+        delBtn.title = "حذف پیام برای همه";
+        delBtn.onclick = () => deleteMessageById(data.id);
+        actions.appendChild(delBtn);
+      }
+
       header.append(senderEl, actions);
       bubble.appendChild(header);
 
@@ -2918,6 +5990,11 @@
         bubble.appendChild(wrap);
       }
 
+      if (data.poll && data.id) {
+        const pollEl = buildPollElement(data.id, data.poll);
+        bubble.appendChild(pollEl);
+      }
+
       if (data.text) {
         const textEl = document.createElement("div");
         textEl.className = "msg-text";
@@ -2927,6 +6004,23 @@
 
       const footer = document.createElement("div");
       footer.className = "msg-footer";
+
+      if (data.expiresAt && data.id) {
+        const remSec = Math.max(0, Math.ceil((data.expiresAt - Date.now()) / 1000));
+        if (remSec > 0) {
+          const ttlBadge = document.createElement("span");
+          ttlBadge.className = "ttl-badge";
+          ttlBadge.textContent = `⏳ ${remSec}ث`;
+          footer.appendChild(ttlBadge);
+          setTimeout(() => {
+            const node = document.getElementById(`msg_row_${data.id}`);
+            if (node) node.remove();
+            if (fbDb && fbRef && fbRemove && currentRoomHash) {
+              fbRemove(fbRef(fbDb, `rooms/${currentRoomHash}/messages/${data.id}`)).catch(() => {});
+            }
+          }, remSec * 1000);
+        }
+      }
 
       const timeEl = document.createElement("span");
       timeEl.textContent = new Date(ts).toLocaleTimeString("fa-IR", {
@@ -2984,12 +6078,14 @@
         return;
       }
 
+      const ttlSec = parseInt($("ttlSelect")?.value || "0", 10);
       const payload = {
         sender: currentUser,
         senderKey: currentUserKey,
         time: Date.now()
       };
-      if (text) payload.text = text;
+      if (ttlSec > 0) payload.expiresAt = Date.now() + ttlSec * 1000;
+      if (text) payload.text = roomCryptoKey ? await e2eeEncryptText(text) : text;
       if (pendingReply) payload.replyTo = pendingReply;
       if (pendingMedia) {
         payload.media = pendingMedia.dataUrl;
@@ -3004,7 +6100,7 @@
 
       // تولید کلید یکتا سمت کلاینت تا پیام هم‌زمان در DOM و IndexedDB ذخیره شود و تکراری نمایش داده نشود
       const newMsgRef = fbPush(fbRoomMessagesRef);
-      const msgObj = { id: newMsgRef.key, ...payload };
+      const msgObj = { id: newMsgRef.key, ...payload, text: text || "" };
       renderMessage(msgObj);
       await dbPutMessage(currentRoomHash, msgObj);
       syncMyAvatarUI();
@@ -3078,9 +6174,9 @@
       syncMyAvatarUI();
     });
 
-    loginProfilePreview.addEventListener("click", triggerAvatarUpload);
-    $("loginPickAvatarBtn").addEventListener("click", triggerAvatarUpload);
-    loginClearAvatarBtn.addEventListener("click", async () => {
+    if (loginProfilePreview) loginProfilePreview.addEventListener("click", triggerAvatarUpload);
+    if ($("loginPickAvatarBtn")) $("loginPickAvatarBtn").addEventListener("click", triggerAvatarUpload);
+    if (loginClearAvatarBtn) loginClearAvatarBtn.addEventListener("click", async () => {
       draftAvatarPicked = false;
       await saveMyProfileAvatar("", false);
       showToast("عکس پروفایل حذف شد");
@@ -3120,7 +6216,7 @@
     });
 
     // رویدادهای ورود و خروج (خروج، تاریخچه چت‌ها و میانبر حساب را حفظ می‌کند!)
-    $("joinBtn").addEventListener("click", () => enterRoom(usernameInput.value, passcodeInput.value));
+    $("joinBtn")?.addEventListener("click", () => enterRoom($("usernameInput").value, $("passcodeInput").value));
     passcodeInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") enterRoom(usernameInput.value, passcodeInput.value);
     });
@@ -3208,23 +6304,407 @@
     // =====================================================================
     // ۷. راه‌اندازی اولیه و ورود خودکار کاربر قبلی
     // =====================================================================
+    renderRoleCards();
     renderSavedAccounts();
 
     const savedSession = readLSJson(LS_KEYS.SESSION, null);
-    if (savedSession && savedSession.name && savedSession.pass) {
+    if (savedSession && savedSession.name) {
+      const rFound = ORG_ROLES.find(r => r.id === savedSession.roleId) || ORG_ROLES[0];
+      selectedRole = rFound;
+      currentUserAvatar = rFound.avatar;
       usernameInput.value = savedSession.name;
-      passcodeInput.value = savedSession.pass;
-      const uKey = savedSession.userKey || userKeySync(savedSession.name);
-      currentUserAvatar = getLocalAvatarForUser(uKey) || "";
+      const rSel = document.getElementById("roleSelect");
+      if (rSel) rSel.value = rFound.id;
+      renderRoleCards();
+      updateSelectedRolePreview();
       syncMyAvatarUI();
 
-      // اگر کاربر خودش دکمه «خروج موقت» نزده باشد، مستقیم وارد گروه شود
-      if (savedSession.autoLogin !== false) {
-        enterRoom(savedSession.name, savedSession.pass, true);
+      // نمایش پنجره کوچک ورود مجدد با رمز اجباری
+      const reModal = document.getElementById("reentryModal");
+      const reAv = document.getElementById("reentryAvatar");
+      const reTitle = document.getElementById("reentryTitle");
+      const reSub = document.getElementById("reentrySub");
+      const rePass = document.getElementById("reentryPassInput");
+      if (reAv) reAv.src = rFound.avatar;
+      if (reTitle) reTitle.textContent = `${savedSession.name} (${rFound.code})`;
+      if (reSub) reSub.textContent = "می‌خواهی با همین هویت وارد گپ قبلی شوی؟";
+      if (reModal) {
+        setTimeout(() => {
+          reModal.classList.add("open");
+          rePass?.focus();
+        }, 2500);
       }
+      const reErr = document.getElementById("reentryError");
+      let wrongPassCount = 0;
+
+      const openNewGroupWizard = (msg = "") => {
+        reModal.classList.remove("open");
+        localStorage.removeItem(LS_KEYS.SESSION);
+        selectedRole = ORG_ROLES[0];
+        currentRoleIdx = 0;
+        currentUserAvatar = "";
+        usernameInput.value = "";
+        passcodeInput.value = "";
+        if (rePass) rePass.value = "";
+        if (reErr) reErr.classList.remove("show");
+        renderRoleCards();
+        updateSelectedRolePreview();
+        syncMyAvatarUI();
+        goToWizardStep(1, true);
+        if (msg) showToast(msg);
+      };
+
+      document.getElementById("reentryEnterBtn")?.addEventListener("click", async () => {
+        const p = (rePass?.value || "").trim();
+        if (!p) {
+          if (reErr) {
+            reErr.textContent = "رمز عبور اشتباهه! لطفاً رمز مخفی را وارد کن.";
+            reErr.classList.add("show");
+          }
+          rePass?.focus();
+          return;
+        }
+        const candHash = await sha256Hex(p, 32);
+        const candVerifier = await sha256Hex(p + "::VERIFY::" + candHash, 64);
+        const matchesRoom = savedSession.roomHash ? (candHash === savedSession.roomHash) : true;
+        const matchesVerifier = savedSession.roomVerifier ? (candVerifier === savedSession.roomVerifier) : true;
+
+        if (!matchesRoom || !matchesVerifier) {
+          wrongPassCount++;
+          recordAuthFail();
+          if (reErr) {
+            reErr.textContent = wrongPassCount >= 2
+              ? "رمز عبور اشتباهه! برای امنیت بیشتر، الان به بخش ساخت گپ جدید منتقل می‌شی."
+              : "رمز عبور اشتباهه! دوباره بزن یا روی «گپ جدید» کلیک کن.";
+            reErr.classList.add("show");
+          }
+          if (rePass) {
+            rePass.value = "";
+            rePass.focus();
+          }
+          if (wrongPassCount >= 2) {
+            setTimeout(() => openNewGroupWizard("به دلیل اشتباه بودن رمز، وارد بخش گپ جدید شدی"), 1100);
+          }
+          return;
+        }
+
+        if (reErr) reErr.classList.remove("show");
+        reModal.classList.remove("open");
+        enterRoom(savedSession.name, p, true);
+      });
+      rePass?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") document.getElementById("reentryEnterBtn")?.click();
+      });
+      document.getElementById("reentryNewBtn")?.addEventListener("click", () => {
+        openNewGroupWizard("آماده باز کردن گپ جدید");
+      });
     } else {
+      updateSelectedRolePreview();
       syncMyAvatarUI();
     }
+
+    // =====================================================================
+    // ۸. قابلیت‌های جدید: حذف پیام، نظرسنجی، حالت مخفی، خروج اضطراری، تماس تصویری
+    // =====================================================================
+    async function deleteMessageById(msgId) {
+      if (!msgId) return;
+      if (!confirm("این پیام برای همه اعضای اتاق حذف شود؟")) return;
+      const el = document.getElementById(`msg_row_${msgId}`);
+      if (el) el.remove();
+      if (fbDb && fbRef && fbRemove && currentRoomHash) {
+        try {
+          await fbRemove(fbRef(fbDb, `rooms/${currentRoomHash}/messages/${msgId}`));
+          showToast("پیام حذف شد");
+        } catch (err) {
+          console.error(err);
+          showToast("خطا در حذف پیام از سرور");
+        }
+      }
+    }
+
+    function buildPollElement(msgId, poll) {
+      const card = document.createElement("div");
+      card.className = "poll-card";
+      card.id = `poll_card_${msgId}`;
+
+      const qEl = document.createElement("div");
+      qEl.className = "poll-question";
+      qEl.textContent = `📊 ${poll.question || "نظرسنجی"}`;
+      card.appendChild(qEl);
+
+      const options = Array.isArray(poll.options) ? poll.options : [];
+      const votesMap = poll.votes && typeof poll.votes === "object" ? poll.votes : {};
+      const totalVotes = Object.keys(votesMap).length;
+      const myVote = votesMap[currentUserKey];
+
+      options.forEach((optText, idx) => {
+        const count = Object.values(votesMap).filter((v) => v === idx).length;
+        const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `poll-option${myVote === idx ? " voted" : ""}`;
+        btn.onclick = () => voteInPoll(msgId, idx, poll);
+
+        const fill = document.createElement("div");
+        fill.className = "poll-bar-fill";
+        fill.style.width = `${pct}%`;
+
+        const lbl = document.createElement("span");
+        lbl.className = "poll-opt-label";
+        lbl.textContent = optText;
+
+        const pctEl = document.createElement("span");
+        pctEl.className = "poll-opt-pct";
+        pctEl.textContent = `${pct}% (${count})`;
+
+        btn.append(fill, lbl, pctEl);
+        card.appendChild(btn);
+      });
+
+      const meta = document.createElement("div");
+      meta.className = "poll-meta";
+      meta.textContent = `مجموع آرا: ${totalVotes.toLocaleString("fa-IR")}`;
+      card.appendChild(meta);
+      return card;
+    }
+
+    function updatePollDOM(msgId, poll) {
+      const oldCard = document.getElementById(`poll_card_${msgId}`);
+      if (!oldCard) return;
+      const newCard = buildPollElement(msgId, poll);
+      oldCard.replaceWith(newCard);
+    }
+
+    async function voteInPoll(msgId, optIdx, poll) {
+      if (!fbDb || !fbRef || !fbSet || !currentRoomHash || !currentUserKey) return;
+      try {
+        await fbSet(fbRef(fbDb, `rooms/${currentRoomHash}/messages/${msgId}/poll/votes/${currentUserKey}`), optIdx);
+      } catch (err) {
+        console.error(err);
+        showToast("خطا در ثبت رای");
+      }
+    }
+
+    // مودال ایجاد نظرسنجی
+    const pollModal = $("pollModal");
+    $("pollBtn").addEventListener("click", () => {
+      pollModal.classList.add("open");
+      $("pollQuestionInput").focus();
+    });
+    $("closePollModal").addEventListener("click", () => pollModal.classList.remove("open"));
+    pollModal.addEventListener("click", (e) => { if (e.target === pollModal) pollModal.classList.remove("open"); });
+
+    $("confirmPollBtn").addEventListener("click", async () => {
+      const question = $("pollQuestionInput").value.trim();
+      const options = Array.from(document.querySelectorAll(".poll-opt-field"))
+        .map((i) => i.value.trim())
+        .filter(Boolean);
+      if (!question || options.length < 2) {
+        showToast("سوال و حداقل ۲ گزینه وارد کن");
+        return;
+      }
+      if (!fbRoomMessagesRef || !fbPush || !fbSet) {
+        showToast("اول به سرور متصل شو");
+        return;
+      }
+      const payload = {
+        sender: currentUser,
+        senderKey: currentUserKey,
+        time: Date.now(),
+        poll: { question, options, votes: {} }
+      };
+      const newRef = fbPush(fbRoomMessagesRef);
+      const msgObj = { id: newRef.key, ...payload };
+      renderMessage(msgObj);
+      await dbPutMessage(currentRoomHash, msgObj);
+      await fbSet(newRef, payload).catch(() => showToast("خطا در انتشار نظرسنجی"));
+
+      $("pollQuestionInput").value = "";
+      document.querySelectorAll(".poll-opt-field").forEach((i) => (i.value = ""));
+      pollModal.classList.remove("open");
+    });
+
+    // حالت مخفی (Blur) برای جلوگیری از دیده‌شدن صفحه توسط دیگران
+    let stealthMode = false;
+    $("stealthBtn").addEventListener("click", () => {
+      stealthMode = !stealthMode;
+      messagesEl.classList.toggle("secret-blur", stealthMode);
+      $("stealthBtn").classList.toggle("stealth-active", stealthMode);
+      showToast(stealthMode ? "حالت مخفی فعال شد (با لمس/هاور نمایان می‌شود)" : "حالت مخفی غیرفعال شد");
+    });
+
+    // دکمه خروج اضطراری پیشرفته:
+    // حذف فوری همه پیام‌های من (برای همه) + پاکسازی کامل تاریخچه از روی دستگاه من + خروج
+    $("panicBtn").addEventListener("click", async () => {
+      const ok = confirm("خروج اضطراری:\n• همه‌ی پیام‌های شما برای همه پاک می‌شه\n• کل تاریخچه چت از روی این دستگاه حذف می‌شه\n• بقیه اعضا همچنان چت خودشون رو دارن\n\nادامه می‌دی؟");
+      if (!ok) return;
+
+      // ۱. خروج از چت صوتی/تصویری در صورت فعال بودن
+      try { if (typeof leaveVoiceChat === "function" && voiceActive) await leaveVoiceChat(); } catch (_) {}
+      try { if (typeof stopVideoCall === "function" && videoActive) stopVideoCall(); } catch (_) {}
+
+      // ۲. حذف همه‌ی پیام‌های ارسالی من از دیتابیس Firebase
+      if (fbDb && fbRef && fbRemove && currentRoomHash && currentUserKey) {
+        try {
+          const msgs = await dbLoadMessages(currentRoomHash);
+          const myMsgs = msgs.filter((m) => m && (m.senderKey === currentUserKey || m.sender === currentUser));
+          await Promise.allSettled(
+            myMsgs.map((m) => fbRemove(fbRef(fbDb, `rooms/${currentRoomHash}/messages/${m.id}`)))
+          );
+        } catch (_) {}
+        // حذف پروفایل من از سرور در صورت نیاز
+        try { await fbRemove(fbRef(fbDb, `rooms/${currentRoomHash}/profiles/${currentUserKey}`)); } catch (_) {}
+      }
+
+      // ۳. پاکسازی کامل پیام‌ها و نشست از روی این مرورگر (IndexedDB + localStorage)
+      try {
+        messagesEl.replaceChildren();
+        seenIds.clear();
+        localStorage.removeItem(LS_KEYS.SESSION);
+        if (currentRoomHash) {
+          localStorage.removeItem(LS_KEYS.FALLBACK_MSGS_PREFIX + currentRoomHash);
+          localStorage.removeItem(LS_KEYS.FALLBACK_PROFS_PREFIX + currentRoomHash);
+        }
+        if (typeof indexedDB !== "undefined") {
+          indexedDB.deleteDatabase(DB_NAME);
+        }
+      } catch (_) {}
+
+      // ۴. خروج فوری از صفحه
+      location.replace("about:blank");
+    });
+
+    // تماس تصویری زنده (WebRTC Video Overlay)
+    let localVideoStream = null;
+    let videoActive = false;
+    let videoCamOn = true;
+    const videoOverlay = $("videoOverlay");
+    const videoGrid = $("videoGrid");
+    const videoBtn = $("videoBtn");
+
+    async function startVideoCall() {
+      if (videoActive) { stopVideoCall(); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("مرورگر شما از دوربین/تماس تصویری پشتیبانی نمی‌کند.");
+        return;
+      }
+      try {
+        localVideoStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      } catch (err) {
+        console.error(err);
+        showToast("اجازه دسترسی به دوربین داده نشد");
+        return;
+      }
+      videoActive = true;
+      videoCamOn = true;
+      videoBtn.classList.add("active");
+      videoOverlay.classList.add("show");
+      videoGrid.replaceChildren();
+
+      const tile = document.createElement("div");
+      tile.className = "video-tile";
+      const vid = document.createElement("video");
+      vid.srcObject = localVideoStream;
+      vid.autoplay = true;
+      vid.muted = true;
+      vid.playsInline = true;
+      const lbl = document.createElement("div");
+      lbl.className = "video-tile-name";
+      lbl.textContent = `${currentUser || "شما"} (زنده)`;
+      tile.append(vid, lbl);
+      videoGrid.appendChild(tile);
+
+      // اتصال خودکار به اتاق صوتی جهت اشتراک صدا
+      if (typeof joinVoiceChat === "function" && !voiceActive) {
+        joinVoiceChat();
+      }
+      showToast("دوربین فعال شد");
+    }
+
+    function stopVideoCall() {
+      videoActive = false;
+      if (localVideoStream) {
+        localVideoStream.getTracks().forEach((t) => t.stop());
+        localVideoStream = null;
+      }
+      videoBtn.classList.remove("active");
+      videoOverlay.classList.remove("show");
+      videoGrid.replaceChildren();
+    }
+
+    videoBtn.addEventListener("click", startVideoCall);
+    $("videoLeaveBtn").addEventListener("click", stopVideoCall);
+    $("videoCamToggleBtn").addEventListener("click", () => {
+      if (!localVideoStream) return;
+      videoCamOn = !videoCamOn;
+      localVideoStream.getVideoTracks().forEach((t) => (t.enabled = videoCamOn));
+      $("videoCamToggleBtn").textContent = videoCamOn ? "دوربین روشن" : "دوربین خاموش";
+    });
+
+    // ---------------------------------------------------------
+    // اتصال دکمه‌های جدید نسخه ۸ و قابلیت نصب PWA
+    // ---------------------------------------------------------
+    $("headerBackBtn")?.addEventListener("click", () => {
+      syncMyAvatarUI();
+      profileModal.classList.add("open");
+    });
+
+    $("dockCallBtn")?.addEventListener("click", () => {
+      if (voiceActive) leaveVoiceChat();
+      else joinVoiceChat();
+    });
+
+    // دکمه PURGE: پاکسازی فوری تاریخچه چت از روی همین دستگاه (بدون دست زدن به سرور)
+    $("purgeBtn")?.addEventListener("click", async () => {
+      if (!confirm("تمام پیام‌های ذخیره‌شده روی این دستگاه پاک شوند؟ (روی سرور باقی می‌مانند)")) return;
+      try {
+        messagesEl.replaceChildren();
+        seenIds.clear();
+        if (currentRoomHash) {
+          localStorage.removeItem(LS_KEYS.FALLBACK_MSGS_PREFIX + currentRoomHash);
+        }
+        if (typeof indexedDB !== "undefined") {
+          indexedDB.deleteDatabase(DB_NAME);
+        }
+        showToast("صفحه و حافظه دستگاه پاکسازی شد");
+      } catch (_) {}
+    });
+
+    // همگام‌سازی متن وضعیت در هدر
+    const _origSetAttr = $("connBadge")?.setAttribute?.bind($("connBadge"));
+    const _connObs = new MutationObserver(() => {
+      const lbl = $("connBadgeLabel");
+      if (lbl) lbl.textContent = $("connBadge").classList.contains("offline") ? "OFFLINE" : "SECURE LINK";
+    });
+    if ($("connBadge")) _connObs.observe($("connBadge"), { attributes: true, attributeFilter: ["class"] });
+
+    // تنظیم آیکون Apple Touch
+    const _ati = $("appleTouchIcon");
+    if (_ati && typeof GROUP_AVATAR_DATA_URI === "string") _ati.href = GROUP_AVATAR_DATA_URI;
+
+    // ثبت Service Worker برای قابلیت نصب PWA روی اندروید و دسکتاپ
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+
+    // دکمه نصب اپلیکیشن (Install Prompt)
+    let deferredInstallPrompt = null;
+    const pwaInstallBtn = $("pwaInstallBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      pwaInstallBtn?.classList.add("show");
+    });
+    pwaInstallBtn?.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      pwaInstallBtn.classList.remove("show");
+    });
   </script>
 </body>
 </html>
